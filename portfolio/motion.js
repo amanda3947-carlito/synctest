@@ -122,19 +122,20 @@
 
   /* ---------- aux: make it a mixtape ---------- */
   /* Beats (ms): 0-900 list scrolls to "Make it a mixtape", 1000-1250 its plus is
-     tapped, 1200-1600 the search sheet rises, 1700-2480 "Summer Walker" is typed,
-     2600-2960 results land, 3000 the first one's add is tapped, 3200-3520 it lifts,
-     3320-3700 the sheet drops away and a slot opens at the foot of the list,
-     3750-4370 the track drops into it, 4400-4800 its "Your add" badge pops.
-     Lift, drop and badge curves are the aux app's own (sync/main.js, styles.css). */
-  const AUX_MS = 4800;
-  const EASE_LIFT = 'cubic-bezier(.2, .8, .2, 1)';
+     tapped, 1150-1600 the list dims and the search field zooms up out of the row
+     to fill the card, 1700-2480 "Summer Walker" is typed, 2600-2900 the track
+     shows under the field, 3050-3250 it is tapped, 3300-3600 the zoom lets go
+     (field out, dim off, a slot opens), 3400-4020 the track drops into the list.
+     The drop's lift shadow, curve and overshoot are the aux app's own (sync/main.js). */
+  const AUX_MS = 4050;
   const EASE_DROP = 'cubic-bezier(.3, .7, .15, 1)';
-  const SHADOW_REST = '0 2px 6px -2px rgba(12,12,13,.08)';
   const SHADOW_LIFT = '0 22px 40px -6px rgba(12,12,13,.18), 0 6px 10px -4px rgba(12,12,13,.08)';
-  const AUX_SCROLL = 128;     // brings the "Make it a mixtape" row (top 381) up to 253
-  const AUX_FROM = -163.5;    // first result row (card y 94, 61 tall) to the slot at 253, for a 70 tall pill
-  const AUX_ROW = 80;         // row pitch: 70 + 10 gap
+  const AUX_SCROLL = 128;   // brings the "Make it a mixtape" row (top 381) up to 253
+  const AUX_ROW = 80;       // row pitch: 70 + 10 gap
+  const AUX_FIELD_FROM = 168;  // field centre (120) down to the row's centre (288)
+  const AUX_ZOOM = 1.3;
+  const AUX_PICK = -78;     // track shown under the zoomed field: centre 210 vs its slot centre 288
+  const AUX_PICK_SCALE = 1.15;
   function playAux(card, u) {
     const T = AUX_MS;
     const q = sel => card.querySelector(sel);
@@ -142,8 +143,7 @@
       [0, { transform: 'translateY(0px)' }, EASE_SCROLL],
       [900, { transform: `translateY(${-AUX_SCROLL * u}px)` }],
     ]);
-    const pill = q('.v-aux__pill');
-    const lifted = `translateY(${(AUX_FROM - 10) * u}px) scale(1.035)`;
+    const picked = (dy, k) => `translateY(${dy * u}px) scale(${k})`;
 
     // typing: each letter appears in turn and the caret steps to its right edge
     const chars = [...card.querySelectorAll('.v-aux__typed i')];
@@ -153,7 +153,7 @@
     const caretX = caretFrames.at(-1)[1].transform;
     caretFrames.push([2650, { opacity: 0, transform: caretX }, 'steps(1, end)'], [2800, { opacity: 1, transform: caretX }, 'steps(1, end)'], [2960, { opacity: 0, transform: caretX }]);
 
-    const anims = [
+    return [
       scroll(q('.v-aux__tracks')),
       scroll(q('.v-aux__logo')),
       // "Make it a mixtape": pressed, then slides down a row to make room
@@ -161,55 +161,41 @@
         [1000, { transform: 'translateY(0px) scale(1)' }, 'ease-out'],
         [1100, { transform: 'translateY(0px) scale(.97)' }, EASE_POP],
         [1250, { transform: 'translateY(0px) scale(1)' }],
-        [3400, { transform: 'translateY(0px) scale(1)' }, EASE_OUT],
-        [3650, { transform: `translateY(${AUX_ROW * u}px) scale(1)` }],
+        [3300, { transform: 'translateY(0px) scale(1)' }, EASE_OUT],
+        [3550, { transform: `translateY(${AUX_ROW * u}px) scale(1)` }],
       ]),
       track(q('.v-aux__make .v-aux__btn'), T, [
         [1000, { transform: 'scale(1)' }, 'ease-out'], [1100, { transform: 'scale(.8)' }, EASE_POP], [1250, { transform: 'scale(1)' }],
       ]),
-      track(q('.v-aux__sheet'), T, [
-        [1200, { transform: 'translateY(110%)' }, EASE_OUT],
-        [1600, { transform: 'translateY(0%)' }],
-        [3320, { transform: 'translateY(0%)' }, 'cubic-bezier(.4, 0, 1, 1)'],
-        [3700, { transform: 'translateY(110%)' }],
+      track(q('.v-aux__dim'), T, [[1150, { opacity: 0 }, EASE_OUT], [1500, { opacity: 1 }], [3300, { opacity: 1 }, EASE_OUT], [3600, { opacity: 0 }]]),
+      // the field comes up out of the row and zooms to fill the card, then lets go
+      track(q('.v-aux__field'), T, [
+        [1150, { opacity: 0, transform: `translateY(${AUX_FIELD_FROM * u}px) scale(1)` }, EASE_OUT],
+        [1300, { opacity: 1, transform: `translateY(${AUX_FIELD_FROM * .6 * u}px) scale(1.1)` }, EASE_OUT],
+        [1600, { opacity: 1, transform: `translateY(0px) scale(${AUX_ZOOM})` }],
+        [3300, { opacity: 1, transform: `translateY(0px) scale(${AUX_ZOOM})` }, EASE_OUT],
+        [3550, { opacity: 0, transform: `translateY(${-12 * u}px) scale(${AUX_ZOOM + .08})` }],
       ]),
       track(q('.v-aux__placeholder'), T, [[TYPE_AT - 1, { opacity: 1 }], [TYPE_AT, { opacity: 0 }]]),
       track(q('.v-aux__caret'), T, caretFrames),
       ...chars.map((c, i) => track(c, T, [[TYPE_AT + i * TYPE_STEP - 1, { opacity: 0 }], [TYPE_AT + i * TYPE_STEP, { opacity: 1 }]])),
-      ...[...card.querySelectorAll('.v-aux__res')].map((row, i) => track(row, T, i === 0 ? [
-        [2600, { opacity: 0, transform: `translateY(${6 * u}px)` }, EASE_OUT],
-        [2850, { opacity: 1, transform: 'translateY(0px)' }],
-        [3199, { opacity: 1, transform: 'translateY(0px)' }],
-        [3200, { opacity: 0, transform: 'translateY(0px)' }],   // the lifted pill takes its place
-      ] : [
-        [2600 + i * 70, { opacity: 0, transform: `translateY(${6 * u}px)` }, EASE_OUT],
-        [2850 + i * 70, { opacity: 1, transform: 'translateY(0px)' }],
-      ])),
-      track(q('.v-aux__add-on'), T, [[2999, { opacity: 0 }], [3000, { opacity: 1 }]]),
-      track(q('.v-aux__res .v-aux__add'), T, [
-        [3000, { transform: 'scale(1)' }, EASE_LIFT], [3126, { transform: 'scale(1.35)' }, EASE_LIFT], [3280, { transform: 'scale(1)' }],
+      track(q('.v-aux__slot'), T, [[3350, { opacity: 0 }], [3500, { opacity: 1 }], [4019, { opacity: 1 }], [4020, { opacity: 0 }]]),
+      // the track shows under the field and is tapped...
+      track(q('.v-aux__pill'), T, [
+        [2600, { opacity: 0, transform: picked(AUX_PICK + 10, AUX_PICK_SCALE), boxShadow: SHADOW_LIFT }, EASE_OUT],
+        [2900, { opacity: 1, transform: picked(AUX_PICK, AUX_PICK_SCALE), boxShadow: SHADOW_LIFT }],
+        [3050, { opacity: 1, transform: picked(AUX_PICK, AUX_PICK_SCALE), boxShadow: SHADOW_LIFT }, 'ease-out'],
+        [3150, { opacity: 1, transform: picked(AUX_PICK, AUX_PICK_SCALE - .05), boxShadow: SHADOW_LIFT }, EASE_POP],
+        [3300, { opacity: 1, transform: picked(AUX_PICK, AUX_PICK_SCALE), boxShadow: SHADOW_LIFT }],
       ]),
-      track(q('.v-aux__slot'), T, [[3450, { opacity: 0 }], [3600, { opacity: 1 }], [4369, { opacity: 1 }], [4370, { opacity: 0 }]]),
-      // lift off the result row
-      track(pill, T, [
-        [3199, { opacity: 0, transform: `translateY(${AUX_FROM * u}px) scale(1)`, boxShadow: SHADOW_REST }],
-        [3200, { opacity: .6, transform: `translateY(${AUX_FROM * u}px) scale(1)`, boxShadow: SHADOW_REST }, EASE_LIFT],
-        [3520, { opacity: 1, transform: lifted, boxShadow: SHADOW_LIFT }],
-      ]),
-      // drop into the slot with the app's soft overshoot (one easing over the whole drop, as the app does)
-      pill.animate([
-        { transform: lifted, boxShadow: SHADOW_LIFT },
-        { transform: `translateY(${-6 * u}px) scale(1.02)`, boxShadow: '0 10px 18px -6px rgba(12,12,13,.12)', offset: .78 },
-        { transform: `translateY(${2 * u}px) scale(1)`, boxShadow: '0 2px 4px -2px rgba(12,12,13,.05)', offset: .92 },
-        { transform: 'translateY(0px) scale(1)', boxShadow: '0 0 0 0 rgba(12,12,13,0)' },
-      ], { duration: 620, delay: 3750, easing: EASE_DROP, fill: 'forwards' }),
-      track(q('.v-aux__badge'), T, [
-        [4400, { opacity: 0, transform: 'scale(.4)' }, EASE_LIFT],
-        [4680, { opacity: 1, transform: 'scale(1.12)' }, EASE_LIFT],
-        [4800, { opacity: 1, transform: 'scale(1)' }],
-      ]),
+      // ...then drops into the slot with the app's soft overshoot (one easing over the whole drop, as the app does)
+      q('.v-aux__pill').animate([
+        { transform: picked(AUX_PICK, AUX_PICK_SCALE), boxShadow: SHADOW_LIFT },
+        { transform: picked(-6, 1.02), boxShadow: '0 10px 18px -6px rgba(12,12,13,.12)', offset: .78 },
+        { transform: picked(2, 1), boxShadow: '0 2px 4px -2px rgba(12,12,13,.05)', offset: .92 },
+        { transform: picked(0, 1), boxShadow: '0 0 0 0 rgba(12,12,13,0)' },
+      ], { duration: 620, delay: 3400, easing: EASE_DROP, fill: 'forwards' }),
     ];
-    return anims;
   }
 
   const TIMELINES = {

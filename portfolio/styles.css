@@ -1,0 +1,199 @@
+/* Amanda Smith portfolio homepage
+   Built from Figma "a.future" / home (119:41875), a 1728px frame.
+   Spacing tokens scale with the viewport and top out at the Figma value. */
+
+/* Auge is the Figma face for hero sentence 2 and the wordmark. Drop licensed
+   woff2 files into fonts/ and add url() entries below; Fraunces covers until then. */
+@font-face { font-family: "Auge"; src: local("Auge SemiBold"), local("Auge-SemiBold"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Auge"; src: local("Auge ExtraBold"), local("Auge-ExtraBold"); font-weight: 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "Auge"; src: local("Auge ExtraBold Italic"), local("Auge-ExtraBoldItalic"); font-weight: 800; font-style: italic; font-display: swap; }
+
+:root {
+  --bg: #fffdfb;          /* Figma page fill: warm white */
+  --ink: #1e1e1e;         /* hero, section titles */
+  --ink-2: #383533;       /* nav, proof line, captions */
+  --muted: #67625e;       /* placeholders, meta: 5.6:1 on --bg */
+  --grey-box: #f2f2f2;
+  --grey-ink: #5a5a5a;    /* 6.1:1 on --grey-box */
+
+  --f-anuphan: "Anuphan", system-ui, sans-serif;
+  --f-auge: "Auge", "Fraunces", Georgia, serif;
+  --f-plex: "IBM Plex Sans", system-ui, sans-serif;
+  --f-gentium: "Gentium Plus", Georgia, serif;
+  --f-dm: "DM Sans", system-ui, sans-serif;
+  --f-inter: "Inter", system-ui, sans-serif;
+  --f-bumble: "Bumble Sans", "DM Sans", system-ui, sans-serif;
+
+  --margin: clamp(24px, 5.5vw, 80px);  /* 24 mobile, 80 desktop */
+  --max: 1568px;                        /* Figma content width */
+  --radius: 32px;
+  --gap: 20px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 120px; }
+body { margin: 0; background: var(--bg); color: var(--ink-2); font-family: var(--f-dm); font-variation-settings: "opsz" 14; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+img { display: block; max-width: 100%; }
+ul { list-style: none; margin: 0; padding: 0; }
+h1, h2, h3, p { margin: 0; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 4px; }
+
+.skip { position: absolute; left: var(--margin); top: -100px; background: var(--ink); color: var(--bg); padding: 8px 12px; z-index: 10; }
+.skip:focus { top: 8px; }
+
+main, .site-header, .site-footer { width: 100%; max-width: calc(var(--max) + 2 * var(--margin)); margin-inline: auto; padding-inline: var(--margin); }
+
+/* ---------- Header (173:29554): sticky, quiet ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 5;
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: end;
+  padding-top: clamp(20px, 3.24vw, 56px); padding-bottom: clamp(16px, 2.78vw, 48px);
+  background: var(--bg);
+}
+.site-header__mark { justify-self: start; display: block; padding-left: 10px; }
+.site-header__mark svg { display: block; }
+.site-header__name { font-family: var(--f-auge); font-weight: 800; font-size: 20px; line-height: 1.2; color: var(--ink-2); text-align: center; }
+.site-header__nav { justify-self: end; display: flex; gap: 16px; font-family: var(--f-inter); font-weight: 500; font-size: 16px; line-height: 1.2; color: var(--ink-2); }
+.site-header__nav a { padding: 0 8px; }
+.site-header__nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* ---------- Hero (173:29552) ---------- */
+.hero {
+  margin-top: clamp(40px, 8.1vw, 140px);
+  font-size: clamp(34px, 4.1667vw, 72px);  /* 72px at 1728, same rag as Figma at any desktop width */
+  line-height: 1.2; font-weight: 400; color: var(--ink);
+  font-variation-settings: normal;
+}
+.hero b { font-weight: 600; }
+.f-anuphan { font-family: var(--f-anuphan); }
+.f-auge { font-family: var(--f-auge); font-weight: 600; }
+.f-auge em { font-weight: 800; font-style: italic; }
+.f-plex { font-family: var(--f-plex); }
+.f-gentium { font-family: var(--f-gentium); font-size: 1.0417em; } /* 75px against 72 */
+.f-gentium b { font-weight: 700; }
+
+/* ---------- Proof line (910:1504) + scope row ---------- */
+.intro { margin-top: clamp(40px, 8.85vw, 153px); }
+.proof { max-width: 629px; font-size: clamp(18px, 1.39vw, 24px); line-height: 1.2; color: var(--ink-2); }
+.scope { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); max-width: 1100px; margin-top: clamp(40px, 4.17vw, 72px); }
+.scope li { display: flex; flex-direction: column; gap: 8px; }
+.scope__num { font-family: var(--f-anuphan); font-weight: 500; font-size: clamp(32px, 2.78vw, 48px); line-height: 1.1; color: var(--ink); }
+.scope__label { font-size: 16px; line-height: 1.2; color: var(--muted); }
+
+/* ---------- Section titles (912:1834, 912:63917) ---------- */
+.section-title { font-family: var(--f-anuphan); font-weight: 500; font-size: clamp(28px, 2.08vw, 36px); line-height: 1.2; color: var(--ink); }
+
+/* ---------- Selected work (912:1680) ---------- */
+.work { margin-top: clamp(72px, 10.2vw, 177px); }
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); margin-top: 23px; }
+.card__link { display: block; border-radius: var(--radius); }
+.card__link:focus-visible { outline-offset: 6px; }
+
+.card__caption { margin-top: 25px; font-size: 16px; line-height: 1.2; color: var(--ink-2); }
+.card__caption h3 { font-size: 16px; font-weight: 700; line-height: 1.2; }
+.card__meta { margin-top: 8px; color: var(--muted); }
+.card__lock { display: flex; align-items: center; gap: 6px; margin-top: 4px; font-size: 13px; color: var(--muted); }
+
+/* Card art: every card is a 502 x 339 Figma stage. --u is one Figma px at the
+   card's rendered width, so the art scales without a transform. */
+.card__visual {
+  position: relative; overflow: hidden; isolation: isolate;
+  aspect-ratio: 502 / 339; border-radius: var(--radius);
+  container-type: inline-size;
+}
+.card__visual > * { position: absolute; }
+.card__visual { --u: calc(100cqw / 502); }
+
+/* Card 1: Bumble (912:1681) */
+.v-bumble { background: #ffd93a; }
+.v-bumble__logo { left: calc(31 * var(--u)); top: calc(45 * var(--u)); width: calc(52 * var(--u)); height: auto; }
+.v-bumble__grid { left: calc(63 * var(--u)); top: calc(53 * var(--u)); width: calc(366 * var(--u)); height: calc(453.33 * var(--u)); }
+.tile { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(177 * var(--u)); font-family: var(--f-bumble); font-variation-settings: normal; }
+.tile__img { position: relative; height: calc(177 * var(--u)); border-radius: calc(16 * var(--u)); overflow: hidden; }
+.tile__img img { width: 100%; height: 100%; object-fit: cover; }
+.tile__img::after { content: ""; position: absolute; inset: auto 0 0; height: calc(34 * var(--u)); background: linear-gradient(to bottom, #20202000, #20202066); }
+.tile__badge { position: absolute; z-index: 1; left: calc(6 * var(--u)); bottom: calc(5 * var(--u)); padding: calc(4 * var(--u)) calc(8 * var(--u)); border-radius: 80px; background: #ffffffcc; box-shadow: 0 0 7px 3px #0000000d; font-weight: 500; font-size: calc(11 * var(--u)); line-height: calc(13 * var(--u)); letter-spacing: .32px; color: #000; white-space: nowrap; }
+.tile__name { margin-top: calc(6 * var(--u)); font-size: calc(13 * var(--u)); line-height: calc(18 * var(--u)); letter-spacing: .32px; color: #202020; white-space: nowrap; }
+.tile__meta { margin-top: calc(2 * var(--u)); font-weight: 500; font-size: calc(11 * var(--u)); line-height: calc(13 * var(--u)); letter-spacing: .32px; color: #202020; white-space: nowrap; }
+
+/* Card 2: Chase / finn (912:1686) */
+.v-finn { background: #1170f5; }
+.v-finn__emoji { left: calc(84 * var(--u)); top: calc(-129 * var(--u)); width: calc(632 * var(--u)); height: calc(479 * var(--u)); overflow: hidden; }
+.v-finn__emoji img { position: absolute; left: -0.01%; top: 0; width: 100.02%; height: 120.93%; max-width: none; }
+.v-finn__word { left: calc(84 * var(--u)); top: calc(38 * var(--u)); width: calc(112 * var(--u)); font-family: var(--f-dm); font-weight: 700; font-size: calc(64 * var(--u)); line-height: 1; letter-spacing: calc(-3.2 * var(--u)); color: #fff; font-feature-settings: "lnum" 1, "pnum" 1; }
+.v-finn__chase { left: calc(33 * var(--u)); top: calc(53 * var(--u)); width: calc(39 * var(--u)); height: calc(39 * var(--u)); }
+
+/* Card 3: aux (912:1795) */
+.v-aux { background: #dbeffe; border: 1px solid #2020201f; }
+.v-aux__clouds { left: calc(-63.8 * var(--u)); top: calc(-41.8 * var(--u)); width: calc(599.6 * var(--u)); height: calc(485.6 * var(--u)); max-width: none; }
+.v-aux__logo { inset: 0; mix-blend-mode: multiply; }
+.v-aux__l { position: absolute; display: flex; align-items: center; justify-content: center; left: calc(var(--l) * var(--u)); top: calc(var(--t) * var(--u)); width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u)); mix-blend-mode: multiply; }
+.v-aux__l i { position: relative; flex: none; display: block; overflow: hidden; width: calc(var(--iw) * var(--u)); height: calc(var(--ih) * var(--u)); transform: skewX(-6deg) scaleY(.99); }
+.v-aux__l img { position: absolute; max-width: none; left: var(--sl); top: var(--st); width: var(--sw); height: 358.4%; }
+.v-aux__tracks { left: calc(70 * var(--u)); top: calc(141 * var(--u)); width: calc(360 * var(--u)); display: grid; gap: calc(10 * var(--u)); }
+.v-aux__tracks li { display: flex; align-items: center; gap: calc(10 * var(--u)); padding: calc(10 * var(--u)) calc(12 * var(--u)); border-radius: 9999px; background: #f7f6f3; }
+.v-aux__art { flex: none; width: calc(50 * var(--u)); height: calc(50 * var(--u)); border-radius: 50%; object-fit: cover; }
+.v-aux__art--empty { background: #ffffffcc; border: 1px dashed #757575; }
+.v-aux__text { flex: none; width: calc(210 * var(--u)); padding: calc(4 * var(--u)); display: flex; flex-direction: column; color: #000; white-space: nowrap; font-family: var(--f-dm); }
+.v-aux__text span { font-size: calc(13 * var(--u)); line-height: 1.4; }
+.v-aux__text b { font-weight: 600; font-size: calc(14 * var(--u)); line-height: 1.2; }
+.v-aux__btn { flex: none; display: grid; place-items: center; margin-left: calc(11.5 * var(--u)); padding: calc(8 * var(--u)); border-radius: 32px; background: #e6e6e6; }
+.v-aux__btn img { width: calc(16 * var(--u)); height: calc(16 * var(--u)); }
+.v-aux__btn--plain { background: none; margin-left: calc(10 * var(--u)); }
+.v-aux__btn--plain img { width: calc(24 * var(--u)); height: calc(24 * var(--u)); }
+
+/* ---------- More work strip (911:1668): 430 / 443 / 643 columns ---------- */
+.more { margin-top: clamp(72px, 8.28vw, 143px); }
+.bento {
+  display: grid; gap: var(--gap);
+  grid-template-columns: 430fr 443fr 643fr;
+  grid-template-rows: repeat(6, 1fr);
+  aspect-ratio: 1556 / 680;
+}
+.bento__box { position: relative; display: flex; align-items: flex-end; padding: 24px; border-radius: var(--radius); background: var(--grey-box); }
+.bento__box--a  { grid-column: 1; grid-row: 1 / -1; }
+.bento__box--b1 { grid-column: 2; grid-row: 1 / 3; }
+.bento__box--b2 { grid-column: 2; grid-row: 3 / 5; }
+.bento__box--b3 { grid-column: 2; grid-row: 5 / 7; }
+.bento__box--c1 { grid-column: 3; grid-row: 1 / 4; }
+.bento__box--c2 { grid-column: 3; grid-row: 4 / 7; }
+.bento__line { font-size: 14px; line-height: 1.3; color: var(--grey-ink); }
+
+/* ---------- How I lead (912:63917) ---------- */
+.lead { margin-top: clamp(80px, 9.78vw, 169px); }
+.lead__intro { max-width: 629px; margin-top: 23px; font-size: clamp(18px, 1.39vw, 24px); line-height: 1.2; color: var(--ink-2); }
+.lead__points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); margin-top: clamp(40px, 4.17vw, 72px); font-size: 16px; line-height: 1.2; }
+.lead__points h3 { font-size: 16px; font-weight: 700; line-height: 1.2; color: var(--ink-2); }
+.lead__points p { margin-top: 4px; color: var(--muted); }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 24px;
+  margin-top: clamp(96px, 9.78vw, 169px); padding-top: 32px; padding-bottom: 56px;
+  font-family: var(--f-inter); font-weight: 500; font-size: 16px; line-height: 1.2; color: var(--ink-2);
+}
+.site-footer__title { font: inherit; }
+.site-footer__links { display: flex; gap: 32px; }
+.site-footer__links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* ---------- Mobile (390 target): no Figma frame yet, stacks the desktop ---------- */
+@media (max-width: 900px) {
+  .cards { grid-template-columns: 1fr; gap: 48px; }
+  .card__caption { margin-top: 16px; }
+  .lead__points { grid-template-columns: 1fr; gap: 24px; }
+  .bento { grid-template-columns: 1fr 1fr; grid-template-rows: none; aspect-ratio: auto; }
+  .bento__box { grid-column: auto !important; grid-row: auto !important; aspect-ratio: 1; padding: 16px; border-radius: 24px; }
+  .bento__box--a, .bento__box--b3, .bento__box--c1, .bento__box--c2 { grid-column: 1 / -1 !important; aspect-ratio: 643 / 330; }
+}
+@media (max-width: 640px) {
+  .site-header { grid-template-columns: auto 1fr; row-gap: 12px; align-items: center; }
+  .site-header__mark { padding-left: 0; }
+  .site-header__name { text-align: left; padding-left: 8px; }
+  .site-header__nav { grid-column: 1 / -1; justify-self: stretch; justify-content: space-between; gap: 0; font-size: 15px; }
+  .site-header__nav a { padding: 4px 0; }
+  .scope { grid-template-columns: 1fr 1fr; row-gap: 24px; }
+  .bento__line { font-size: 13px; }
+  .site-footer { flex-direction: column; }
+}

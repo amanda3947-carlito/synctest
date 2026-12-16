@@ -125,9 +125,10 @@
      tapped, 1150-1600 the list dims and the search field zooms up out of the row
      to fill the card, 1700-2480 "Summer Walker" is typed, 2600-2900 the track
      shows under the field, 3050-3250 it is tapped, 3300-3600 the zoom lets go
-     (field out, dim off, a slot opens), 3400-4020 the track drops into the list.
+     (field out, dim off, a slot opens), 3400-4020 the track drops into the list,
+     4050-4330 its "Your add" badge pops and the motion ends there.
      The drop's lift shadow, curve and overshoot are the aux app's own (sync/main.js). */
-  const AUX_MS = 4050;
+  const AUX_MS = 4500;
   const EASE_DROP = 'cubic-bezier(.3, .7, .15, 1)';
   const SHADOW_LIFT = '0 22px 40px -6px rgba(12,12,13,.18), 0 6px 10px -4px rgba(12,12,13,.08)';
   const AUX_SCROLL = 128;   // brings the "Make it a mixtape" row (top 381) up to 253
@@ -195,6 +196,12 @@
         { transform: picked(2, 1), boxShadow: '0 2px 4px -2px rgba(12,12,13,.05)', offset: .92 },
         { transform: picked(0, 1), boxShadow: '0 0 0 0 rgba(12,12,13,0)' },
       ], { duration: 620, delay: 3400, easing: EASE_DROP, fill: 'forwards' }),
+      // "Your add" badge pops once it has landed (the app's badge-pop)
+      track(q('.v-aux__badge'), T, [
+        [4050, { opacity: 0, transform: 'scale(.4)' }, 'cubic-bezier(.2, .8, .2, 1)'],
+        [4330, { opacity: 1, transform: 'scale(1.12)' }, 'cubic-bezier(.2, .8, .2, 1)'],
+        [4450, { opacity: 1, transform: 'scale(1)' }],
+      ]),
     ];
   }
 

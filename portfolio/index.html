@@ -55,26 +55,47 @@
         <!-- Card 1: Figma 912:1681 -->
         <li class="card">
           <a class="card__link" href="#" data-case="bumble"><!-- TODO: password-protected case study URL -->
-            <div class="card__visual v-bumble" aria-hidden="true">
-              <img class="v-bumble__logo" src="assets/bumble-logo.svg" width="52" height="46" alt="">
-              <div class="v-bumble__grid">
-                <div class="tile" style="--x:0;--y:0">
-                  <div class="tile__img"><img src="assets/bumble-photo-1.webp" alt="" loading="lazy"><span class="tile__badge">Liked your photo</span></div>
-                  <p class="tile__name">@alexforpresident</p><p class="tile__meta">Canarsie • 3mi</p>
+            <div class="card__visual v-bumble" aria-hidden="true" data-motion="bumble">
+              <!-- Everything below scrolls as one stage on hover; Figma 912:1681 keeps these layers under the fold -->
+              <div class="v-bumble__stage">
+                <div class="v-bumble__grid">
+                  <div class="tile" style="--x:0;--y:0">
+                    <div class="tile__img"><img src="assets/bumble-photo-1.webp" alt="" loading="lazy"><span class="tile__badge">Liked your photo</span></div>
+                    <p class="tile__name">@alexforpresident</p><p class="tile__meta">Canarsie • 3mi</p>
+                  </div>
+                  <div class="tile" style="--x:187;--y:0">
+                    <div class="tile__img"><img src="assets/bumble-photo-2.webp" alt="" loading="lazy"><span class="tile__badge">Liked your prompt</span></div>
+                    <p class="tile__name">@maxxthegreat</p><p class="tile__meta">Gowanus • 2mi</p>
+                  </div>
+                  <div class="tile" style="--x:0;--y:232.67">
+                    <div class="tile__img"><img src="assets/bumble-photo-3.webp" alt="" loading="lazy"><span class="tile__badge">Moved on your prompt</span></div>
+                    <p class="tile__name">@monsethegoose</p><p class="tile__meta">Canarsie • 3mi</p>
+                  </div>
+                  <div class="tile" style="--x:187;--y:232.67">
+                    <div class="tile__img"><img src="assets/bumble-photo-4.webp" alt="" loading="lazy"><span class="tile__badge">Moved on your photo</span></div>
+                    <p class="tile__name">@imogenn</p><p class="tile__meta">Gowanus • 2mi</p>
+                  </div>
                 </div>
-                <div class="tile" style="--x:187;--y:0">
-                  <div class="tile__img"><img src="assets/bumble-photo-2.webp" alt="" loading="lazy"><span class="tile__badge">Liked your prompt</span></div>
-                  <p class="tile__name">@maxxthegreat</p><p class="tile__meta">Gowanus • 2mi</p>
+                <!-- Figma 912:28034 voice card -->
+                <div class="v-bumble__voice">
+                  <div class="voice">
+                    <div class="voice__head"><p>My dealbreakers</p><span class="voice__badge"><img src="assets/bumble-dealbreaker-icon.svg" alt=""></span></div>
+                    <div class="voice__player">
+                      <span class="voice__play"><img class="voice__icon-play" src="assets/icon-play-fill.svg" width="20" height="20" alt=""><svg class="voice__icon-pause" viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="2" width="4.5" height="16" rx="1.5"/><rect x="11.5" y="2" width="4.5" height="16" rx="1.5"/></svg></span>
+                      <span class="voice__wave"><span class="voice__bars"></span><span class="voice__bars voice__bars--fill"></span></span>
+                      <span class="voice__time">0:30</span>
+                    </div>
+                  </div>
                 </div>
-                <div class="tile" style="--x:0;--y:232.67">
-                  <div class="tile__img"><img src="assets/bumble-photo-3.webp" alt="" loading="lazy"><span class="tile__badge">Moved on your prompt</span></div>
-                  <p class="tile__name">@monsethegoose</p><p class="tile__meta">Canarsie • 3mi</p>
+                <!-- Figma 912:28256 heart button -->
+                <div class="v-bumble__move">
+                  <span class="v-bumble__heart"><img src="assets/bumble-move-icon.svg" alt=""></span>
+                  <span class="v-bumble__burst"></span>
                 </div>
-                <div class="tile" style="--x:187;--y:232.67">
-                  <div class="tile__img"><img src="assets/bumble-photo-4.webp" alt="" loading="lazy"><span class="tile__badge">Moved on your photo</span></div>
-                  <p class="tile__name">@imogenn</p><p class="tile__meta">Gowanus • 2mi</p>
-                </div>
+                <!-- Figma 912:28270 -->
+                <p class="v-bumble__cta">Make your Move</p>
               </div>
+              <img class="v-bumble__logo" src="assets/bumble-logo.svg" width="52" height="46" alt="">
             </div>
             <div class="card__caption">
               <h3>Bumble</h3>
@@ -161,5 +182,6 @@
       <li><a href="#">LinkedIn</a><!-- TODO: LinkedIn URL --></li>
     </ul>
   </footer>
+  <script src="motion.js" defer></script>
 </body>
 </html>

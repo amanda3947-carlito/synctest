@@ -118,6 +118,47 @@ main, .site-header, .site-footer { width: 100%; max-width: calc(var(--max) + 2 *
 .tile__name { margin-top: calc(6 * var(--u)); font-size: calc(13 * var(--u)); line-height: calc(18 * var(--u)); letter-spacing: .32px; color: #202020; white-space: nowrap; }
 .tile__meta { margin-top: calc(2 * var(--u)); font-weight: 500; font-size: calc(11 * var(--u)); line-height: calc(13 * var(--u)); letter-spacing: .32px; color: #202020; white-space: nowrap; }
 
+/* Bumble stage: scrolls as one piece on hover (motion.js) */
+.v-bumble__stage { inset: 0; will-change: transform; }
+.v-bumble__stage > * { position: absolute; }
+.v-bumble__logo { z-index: 1; } /* Figma draws the logo above the grid and it stays pinned */
+
+/* Voice card (912:28034) */
+.v-bumble__voice { left: calc(60 * var(--u)); top: calc(545 * var(--u)); width: calc(380.5 * var(--u)); height: calc(199.65 * var(--u)); display: flex; align-items: center; justify-content: center; }
+.voice { flex: none; display: flex; flex-direction: column; gap: calc(10 * var(--u)); width: calc(362 * var(--u)); height: calc(141 * var(--u)); padding: calc(20 * var(--u)); border-radius: calc(24 * var(--u)); background: #ffffff80; box-shadow: 0 4px 24px #00000014; transform: rotate(-9.64deg); font-family: var(--f-bumble); font-variation-settings: normal; }
+.voice__head { display: flex; align-items: center; gap: calc(10 * var(--u)); }
+.voice__head p { flex: 1; font-weight: 500; font-size: calc(15 * var(--u)); line-height: 1; letter-spacing: .45px; color: #00000080; }
+.voice__badge { position: relative; flex: none; width: calc(32 * var(--u)); height: calc(32 * var(--u)); border-radius: 100px; background: #ffffff1a; box-shadow: 0 4px 24px #00000014; overflow: hidden; }
+.voice__badge img { position: absolute; inset: 15.62%; width: 68.76%; height: 68.76%; }
+.voice__player { display: flex; align-items: center; gap: calc(8 * var(--u)); padding-right: calc(4 * var(--u)); }
+.voice__play { position: relative; flex: none; width: calc(36 * var(--u)); height: calc(36 * var(--u)); margin: calc(6 * var(--u)); border-radius: calc(12 * var(--u)); background: #fff; }
+.voice__play > * { position: absolute; left: 50%; top: 50%; width: calc(20 * var(--u)); height: calc(20 * var(--u)); transform: translate(-50%, -50%); }
+.voice__icon-pause { fill: #202020; opacity: 0; }
+.voice__wave { position: relative; flex: 1; min-width: 0; height: calc(48 * var(--u)); overflow: hidden; }
+.voice__bars { position: absolute; inset: 0; display: flex; align-items: center; gap: calc(2 * var(--u)); }
+.voice__bars i { flex: none; width: calc(2 * var(--u)); height: calc(var(--h) * var(--u)); border-radius: 80px; background: #202020; }
+.voice__bars:not(.voice__bars--fill) i { opacity: .25; }
+.voice__bars--fill { clip-path: inset(0 100% 0 0); }
+.voice__time { flex: none; font-size: calc(15 * var(--u)); line-height: calc(20 * var(--u)); letter-spacing: .3px; color: #575656; }
+
+/* Heart button (912:28256) and like burst */
+.v-bumble__move { left: calc(205 * var(--u)); top: calc(803 * var(--u)); width: calc(73 * var(--u)); height: calc(73 * var(--u)); }
+.v-bumble__heart { position: absolute; inset: 0; border-radius: 100px; background: #ffffff1a; box-shadow: 0 4px 24px #00000014; overflow: hidden; }
+.v-bumble__heart img { position: absolute; inset: 9.38%; width: 81.24%; height: 81.24%; }
+.v-bumble__burst { position: absolute; left: 50%; top: 12%; }
+.v-bumble__burst svg { position: absolute; left: calc(-11 * var(--u)); top: calc(-11 * var(--u)); width: calc(22 * var(--u)); height: calc(22 * var(--u)); opacity: 0; }
+
+/* "Make your Move" (912:28270): fades in as the final beat */
+.v-bumble__cta { left: calc(104.34 * var(--u)); right: calc(119.66 * var(--u)); top: calc(934 * var(--u)); font-family: var(--f-dm); font-weight: 700; font-size: calc(36 * var(--u)); line-height: calc(41 * var(--u)); letter-spacing: -.5px; text-align: center; color: #000; opacity: 0; }
+
+/* Dimmed at rest, full colour on hover or keyboard focus. Touch screens stay full colour. */
+.card__visual::after { content: ""; position: absolute; inset: 0; z-index: 3; background: var(--bg); opacity: 0; pointer-events: none; transition: opacity .35s ease; }
+@media (hover: hover) {
+  .card__visual::after { opacity: .4; }
+  .card__link:hover .card__visual::after,
+  .card__link:focus-visible .card__visual::after { opacity: 0; }
+}
+
 /* Card 2: Chase / finn (912:1686) */
 .v-finn { background: #1170f5; }
 .v-finn__emoji { left: calc(84 * var(--u)); top: calc(-129 * var(--u)); width: calc(632 * var(--u)); height: calc(479 * var(--u)); overflow: hidden; }

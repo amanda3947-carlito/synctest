@@ -259,3 +259,11 @@ main, .site-header, .site-footer { width: 100%; max-width: calc(var(--max) + 2 *
   .bento__line { font-size: 13px; }
   .site-footer { flex-direction: column; }
 }
+
+/* Touch: grow nav and footer links to 44px targets without moving them */
+@media (pointer: coarse), (max-width: 640px) {
+  .site-header__nav a, .site-footer__links a { display: inline-block; padding-block: 12px; margin-block: -12px; }
+  .site-footer__links a { padding-block: 13px; margin-block: -13px; }
+  .site-header__nav a { padding-block: 13px; margin-block: -9px; }
+  .site-header__mark { padding: 6px; margin: -6px; }
+}

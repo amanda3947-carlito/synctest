@@ -33,10 +33,11 @@
       `<svg viewBox="14 18 31 27"><path fill="${c}" d="${HEART}"/></svg>`).join('');
   }
 
-  /* Beats (ms): 0-700 grid scrolls up to the voice card, 700-1000 card zooms in,
-     1000-2300 audio plays, 2000-2700 keep scrolling to the heart, 2600-3200
-     heartbeat, 3200-3500 press, 3330-4330 like burst, 3450-3950 "Make your Move". */
-  const BUMBLE_MS = 4350;
+  /* Beats (ms): 0-1300 grid scrolls up to the voice card (slow enough to read),
+     1300-1600 card zooms in, 1600-2900 audio plays, 2600-3300 keep scrolling to
+     the heart, 3200-3800 one heartbeat, 3800-4100 press, 3930-4920 like burst,
+     4050-4550 "Make your Move". */
+  const BUMBLE_MS = 4950;
   function playBumble(card, u) {
     const T = BUMBLE_MS;
     const q = s => card.querySelector(s);
@@ -45,37 +46,35 @@
     const anims = [
       track(q('.v-bumble__stage'), T, [
         [0, { transform: 'translateY(0px)' }, EASE_SCROLL],
-        [700, { transform: toVoice }],
-        [2000, { transform: toVoice }, EASE_SCROLL],
-        [2700, { transform: toHeart }],
+        [1300, { transform: toVoice }],
+        [2600, { transform: toVoice }, EASE_SCROLL],
+        [3300, { transform: toHeart }],
       ]),
       track(q('.v-bumble__voice'), T, [
-        [700, { transform: 'scale(1)' }, EASE_POP],
-        [1000, { transform: 'scale(1.08)' }],
+        [1300, { transform: 'scale(1)' }, EASE_POP],
+        [1600, { transform: 'scale(1.08)' }],
       ]),
-      track(q('.voice__icon-play'), T, [[1000, { opacity: 1 }], [1100, { opacity: 0 }], [2300, { opacity: 0 }], [2400, { opacity: 1 }]]),
-      track(q('.voice__icon-pause'), T, [[1000, { opacity: 0 }], [1100, { opacity: 1 }], [2300, { opacity: 1 }], [2400, { opacity: 0 }]]),
+      track(q('.voice__icon-play'), T, [[1600, { opacity: 1 }], [1700, { opacity: 0 }], [2900, { opacity: 0 }], [3000, { opacity: 1 }]]),
+      track(q('.voice__icon-pause'), T, [[1600, { opacity: 0 }], [1700, { opacity: 1 }], [2900, { opacity: 1 }], [3000, { opacity: 0 }]]),
       track(q('.voice__bars--fill'), T, [
-        [1000, { clipPath: 'inset(0 100% 0 0)' }],
-        [2300, { clipPath: 'inset(0 0% 0 0)' }],
+        [1600, { clipPath: 'inset(0 100% 0 0)' }],
+        [2900, { clipPath: 'inset(0 0% 0 0)' }],
       ]),
       track(q('.v-bumble__heart'), T, [
-        [2600, { transform: 'scale(1)' }, 'ease-out'],
-        [2750, { transform: 'scale(1.12)' }, 'ease-in'],
-        [2880, { transform: 'scale(1)' }, 'ease-out'],
-        [3030, { transform: 'scale(1.18)' }, 'ease-in'],
-        [3200, { transform: 'scale(1)' }, 'ease-in'],
-        [3300, { transform: 'scale(.84)' }, EASE_POP],
-        [3500, { transform: 'scale(1)' }],
+        [3200, { transform: 'scale(1)' }, 'ease-out'],
+        [3500, { transform: 'scale(1.18)' }, 'ease-in'],
+        [3800, { transform: 'scale(1)' }, 'ease-in'],
+        [3900, { transform: 'scale(.84)' }, EASE_POP],
+        [4100, { transform: 'scale(1)' }],
       ]),
       track(q('.v-bumble__cta'), T, [
-        [3450, { opacity: 0, transform: `translateY(${10 * u}px)` }, EASE_OUT],
-        [3950, { opacity: 1, transform: 'translateY(0px)' }],
+        [4050, { opacity: 0, transform: `translateY(${10 * u}px)` }, EASE_OUT],
+        [4550, { opacity: 1, transform: 'translateY(0px)' }],
       ]),
     ];
     card.querySelectorAll('.v-bumble__burst svg').forEach((svg, i) => {
       const [dx, rise, tilt, size] = BURST[i];
-      const start = 3330 + i * 40;
+      const start = 3930 + i * 40;
       anims.push(track(svg, T, [
         [start, { opacity: 0, transform: `translate(0px, 0px) scale(${.3 * size})` }, EASE_OUT],
         [start + 200, { opacity: 1, transform: `translate(${dx * .4 * u}px, ${-rise * .4 * u}px) rotate(${tilt * .5}deg) scale(${size})` }, 'ease-in'],

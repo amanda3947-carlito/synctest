@@ -253,10 +253,12 @@ main, .site-header, .site-footer { width: 100%; max-width: calc(var(--max) + 2 *
   .site-header { grid-template-columns: auto 1fr; row-gap: 12px; align-items: center; }
   .site-header__mark { padding-left: 0; }
   .site-header__name { text-align: left; padding-left: 8px; }
-  .site-header__nav { grid-column: 1 / -1; justify-self: stretch; justify-content: space-between; gap: 0; font-size: 15px; }
+  .site-header__nav { grid-column: 1 / -1; justify-self: start; justify-content: flex-start; gap: 24px; font-size: 15px; }
   .site-header__nav a { padding: 4px 0; }
   .scope { grid-template-columns: 1fr 1fr; row-gap: 24px; }
   .bento__line { font-size: 13px; }
+  /* phones: six equal squares in two columns */
+  .bento__box--a, .bento__box--b3, .bento__box--c1, .bento__box--c2 { grid-column: auto !important; aspect-ratio: 1; }
   .site-footer { flex-direction: column; }
 }
 

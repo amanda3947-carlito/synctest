@@ -244,10 +244,18 @@
       });
     };
 
+    // Touch screens can't hover: play once as the card scrolls into view and hold the end frame
+    if (!canHover.matches && 'IntersectionObserver' in window) {
+      const seen = new IntersectionObserver(entries => {
+        if (entries.some(e => e.isIntersecting)) { seen.disconnect(); play(); }
+      }, { threshold: .6 });
+      seen.observe(card);
+    }
     link.addEventListener('mouseenter', () => canHover.matches && play());
-    link.addEventListener('mouseleave', rest);
+    // on touch screens the end frame stays put once played
+    link.addEventListener('mouseleave', () => canHover.matches && rest());
     link.addEventListener('focus', () => link.matches(':focus-visible') && play());
-    link.addEventListener('blur', rest);
+    link.addEventListener('blur', () => canHover.matches && rest());
   }
 
   document.querySelectorAll('[data-motion]').forEach(bind);

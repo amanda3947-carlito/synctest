@@ -130,8 +130,9 @@
         <!-- Card 3: Figma 912:1795 -->
         <li class="card">
           <a class="card__link" href="#" data-case="aux"><!-- TODO: password-protected case study URL -->
-            <div class="card__visual v-aux" aria-hidden="true">
+            <div class="card__visual v-aux" aria-hidden="true" data-motion="aux">
               <img class="v-aux__clouds" src="assets/aux-clouds.svg" alt="">
+              <!-- Logo and tracklist scroll together (the logo is moved on its own so its multiply blend still reaches the sky); the fourth row, "Make it a mixtape", sits under the fold (Figma 912:1796 is 545 tall) -->
               <div class="v-aux__logo">
                 <span class="v-aux__l" style="--l:29;--t:46;--w:54.301;--h:52.506;--iw:48.782;--ih:52.795;--sl:-40.04%;--st:-243.4%;--sw:519.48%"><i><img src="assets/aux-logo-sprite.webp" alt=""></i></span>
                 <span class="v-aux__l" style="--l:70.97;--t:46.23;--w:47.654;--h:52.28;--iw:42.159;--ih:52.568;--sl:-249.6%;--st:-243.4%;--sw:598.5%"><i><img src="assets/aux-logo-sprite.webp" alt=""></i></span>
@@ -141,8 +142,25 @@
                 <li><img class="v-aux__art" src="assets/aux-track-1.webp" alt=""><span class="v-aux__text"><span>Summer Walker</span><b>Body</b></span><span class="v-aux__btn"><img src="assets/icon-play.svg" width="16" height="16" alt=""></span></li>
                 <li><img class="v-aux__art" src="assets/aux-track-2.webp" alt=""><span class="v-aux__text"><span>Isiaah Falls</span><b>Butterflies</b></span><span class="v-aux__btn"><img src="assets/icon-play.svg" width="16" height="16" alt=""></span></li>
                 <li><img class="v-aux__art" src="assets/aux-track-3.webp" alt=""><span class="v-aux__text"><span>Sinead Harnett</span><b>If you just let me</b></span><span class="v-aux__btn"><img src="assets/icon-play.svg" width="16" height="16" alt=""></span></li>
-                <li><span class="v-aux__art v-aux__art--empty"></span><span class="v-aux__text"><b>Make it a mixtape</b></span><span class="v-aux__btn v-aux__btn--plain"><img src="assets/icon-plus-circle.svg" width="24" height="24" alt=""></span></li>
+                <li class="v-aux__make"><span class="v-aux__art v-aux__art--empty"></span><span class="v-aux__text"><b>Make it a mixtape</b></span><span class="v-aux__btn v-aux__btn--plain"><img src="assets/icon-plus-circle.svg" width="24" height="24" alt=""></span></li>
               </ul>
+              <!-- From the aux app: "Make it a mixtape" opens the search sheet (sync/ "bottom sheet _mixtape" 1038:32474) -->
+              <span class="v-aux__slot"></span>
+              <div class="v-aux__sheet">
+                <span class="v-aux__grab"></span>
+                <div class="v-aux__field">
+                  <img src="assets/aux-search.svg" width="20" height="20" alt="">
+                  <span class="v-aux__query"><span class="v-aux__placeholder">Search for a track to make it a mixtape</span><span class="v-aux__typed"><i>S</i><i>u</i><i>m</i><i>m</i><i>e</i><i>r</i><i>&nbsp;</i><i>W</i><i>a</i><i>l</i><i>k</i><i>e</i><i>r</i></span><span class="v-aux__caret"></span></span>
+                </div>
+                <div class="v-aux__results">
+                  <div class="v-aux__res"><img class="v-aux__res-art" src="assets/aux-track-1.webp" alt=""><span class="v-aux__res-body"><span class="v-aux__res-text"><span>Summer Walker ft. Bryson Tiller</span><b>Playing Games</b></span><span class="v-aux__add"><img class="v-aux__add-off" src="assets/aux-add.svg" width="20" height="20" alt=""><img class="v-aux__add-on" src="assets/aux-add-on.svg" width="20" height="20" alt=""></span></span></div>
+                  <div class="v-aux__res"><img class="v-aux__res-art" src="assets/aux-track-1.webp" alt=""><span class="v-aux__res-body"><span class="v-aux__res-text"><span>Summer Walker ft. Usher</span><b>Come Thru</b></span><span class="v-aux__add"><img src="assets/aux-add.svg" width="20" height="20" alt=""></span></span></div>
+                  <div class="v-aux__res"><img class="v-aux__res-art" src="assets/aux-track-1.webp" alt=""><span class="v-aux__res-body"><span class="v-aux__res-text"><span>Summer Walker</span><b>Potential</b></span><span class="v-aux__add"><img src="assets/aux-add.svg" width="20" height="20" alt=""></span></span></div>
+                  <div class="v-aux__res"><img class="v-aux__res-art" src="assets/aux-track-1.webp" alt=""><span class="v-aux__res-body"><span class="v-aux__res-text"><span>Summer Walker</span><b>Tonight</b></span><span class="v-aux__add"><img src="assets/aux-add.svg" width="20" height="20" alt=""></span></span></div>
+                </div>
+              </div>
+              <!-- The picked track: lifts off the results and drops into the list -->
+              <div class="v-aux__pill"><span class="v-aux__badge">Your add</span><img class="v-aux__art" src="assets/aux-track-1.webp" alt=""><span class="v-aux__text"><span>Summer Walker ft. Bryson Tiller</span><b>Playing Games</b></span><span class="v-aux__btn"><img src="assets/icon-play.svg" width="16" height="16" alt=""></span></div>
             </div>
             <div class="card__caption">
               <h3>aux</h3>

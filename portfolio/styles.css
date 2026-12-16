@@ -161,8 +161,10 @@ main, .site-header, .site-footer { width: 100%; max-width: calc(var(--max) + 2 *
 
 /* Card 2: Chase / finn (912:1686) */
 .v-finn { background: #1170f5; }
-.v-finn__emoji { left: calc(84 * var(--u)); top: calc(-129 * var(--u)); width: calc(632 * var(--u)); height: calc(479 * var(--u)); overflow: hidden; }
-.v-finn__emoji img { position: absolute; left: -0.01%; top: 0; width: 100.02%; height: 120.93%; max-width: none; }
+/* Translucent circle from the Figma image (rgb 161 216 213 at 41%): rests as a dot under the smile, fills on hover */
+.v-finn__fill { inset: 0; background: rgb(161 216 213 / .412); clip-path: circle(0px at 77.75% 70.06%); }
+/* Faces cut from the Figma image, 106px boxes (76px face plus shadow) centred on --cx/--cy */
+.v-finn__face { left: calc((var(--cx) - 53.05) * var(--u)); top: calc((var(--cy) - 53.05) * var(--u)); width: calc(106.1 * var(--u)); height: calc(106.1 * var(--u)); }
 .v-finn__word { left: calc(84 * var(--u)); top: calc(38 * var(--u)); width: calc(112 * var(--u)); font-family: var(--f-dm); font-weight: 700; font-size: calc(64 * var(--u)); line-height: 1; letter-spacing: calc(-3.2 * var(--u)); color: #fff; font-feature-settings: "lnum" 1, "pnum" 1; }
 .v-finn__chase { left: calc(33 * var(--u)); top: calc(53 * var(--u)); width: calc(39 * var(--u)); height: calc(39 * var(--u)); }
 

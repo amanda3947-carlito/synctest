@@ -84,7 +84,46 @@
     return anims;
   }
 
-  const TIMELINES = { bumble: { setup: setupBumble, play: playBumble } };
+  /* ---------- Chase / finn: rate a transaction ---------- */
+  /* Beats (ms): 200-700 faces zoom in one after another, 800-1100 the smile is
+     picked up (grows, the others settle), 1100-2100 it swipes up while the
+     colour circle fills from under it (1150-2300), 2100-2500 it sets down. */
+  const FINN_MS = 2500;
+  const FINN_FILL_FROM = u => `circle(${38 * u}px at ${390.3 * u}px ${237.5 * u}px)`;  // face-sized, under the smile
+  const FINN_FILL_TO = u => `circle(${288.5 * u}px at ${426.9 * u}px ${160.4 * u}px)`; // the Figma circle
+  const EASE_SWIPE = 'cubic-bezier(.3, 0, .2, 1)';
+  function playFinn(card, u) {
+    const T = FINN_MS;
+    const [frustrated, neutral, smile] = card.querySelectorAll('.v-finn__face');
+    const up = `translateY(${-91.2 * u}px)`;  // row (237.5) to the Figma smile position (146.3)
+    const settle = (el, delay) => track(el, T, [
+      [200 + delay, { transform: 'scale(1)' }, EASE_POP],
+      [550 + delay, { transform: 'scale(1.1)' }],
+      [800, { transform: 'scale(1.1)' }, EASE_OUT],
+      [1100, { transform: 'scale(1)' }],
+    ]);
+    return [
+      settle(frustrated, 0),
+      settle(neutral, 80),
+      track(smile, T, [
+        [360, { transform: 'translateY(0px) scale(1)' }, EASE_POP],
+        [710, { transform: 'translateY(0px) scale(1.1)' }],
+        [800, { transform: 'translateY(0px) scale(1.1)' }, EASE_OUT],
+        [1100, { transform: 'translateY(0px) scale(1.22)' }, EASE_SWIPE],
+        [2100, { transform: `${up} scale(1.22)` }, EASE_POP],
+        [2500, { transform: `${up} scale(1)` }],
+      ]),
+      track(card.querySelector('.v-finn__fill'), T, [
+        [1150, { clipPath: FINN_FILL_FROM(u) }, EASE_OUT],
+        [2300, { clipPath: FINN_FILL_TO(u) }],
+      ]),
+    ];
+  }
+
+  const TIMELINES = {
+    bumble: { setup: setupBumble, play: playBumble },
+    finn: { play: playFinn },
+  };
 
   /* ---------- Controller ---------- */
   function bind(card) {

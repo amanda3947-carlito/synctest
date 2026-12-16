@@ -109,8 +109,12 @@
         <!-- Card 2: Figma 912:1686 -->
         <li class="card">
           <a class="card__link" href="#" data-case="chase"><!-- TODO: password-protected case study URL -->
-            <div class="card__visual v-finn" aria-hidden="true">
-              <div class="v-finn__emoji"><img src="assets/finn-emoji.webp" alt="" loading="lazy"></div>
+            <div class="card__visual v-finn" aria-hidden="true" data-motion="finn">
+              <!-- Rating swipe: faces start in a row; on hover the smile swipes up and the colour circle fills in behind it (Figma 912:13665 end state) -->
+              <span class="v-finn__fill"></span>
+              <img class="v-finn__face" style="--cx:152.4;--cy:237.5" src="assets/finn-face-frustrated.webp" alt="" loading="lazy">
+              <img class="v-finn__face" style="--cx:277.2;--cy:237.5" src="assets/finn-face-neutral.webp" alt="" loading="lazy">
+              <img class="v-finn__face v-finn__face--smile" style="--cx:390.3;--cy:237.5" src="assets/finn-face-smile.webp" alt="" loading="lazy">
               <p class="v-finn__word">finn</p>
               <img class="v-finn__chase" src="assets/chase-symbol.svg" width="39" height="39" alt="">
             </div>

@@ -128,42 +128,59 @@
           </a>
         </li>
 
-        <!-- Card 3: Figma 912:1795 -->
+        <!-- Card 3: the third product study, still to come -->
         <li class="card">
-          <a class="card__link" href="#" data-case="aux"><!-- TODO: password-protected case study URL -->
-            <div class="card__visual v-aux" aria-hidden="true" data-motion="aux">
-              <img class="v-aux__clouds" src="assets/aux-clouds.svg" alt="">
-              <!-- Logo and tracklist scroll together (the logo is moved on its own so its multiply blend still reaches the sky); the fourth row, "Make it a mixtape", sits under the fold (Figma 912:1796 is 545 tall) -->
-              <div class="v-aux__logo">
-                <span class="v-aux__l" style="--l:29;--t:46;--w:54.301;--h:52.506;--iw:48.782;--ih:52.795;--sl:-40.04%;--st:-243.4%;--sw:519.48%"><i><img src="assets/aux-logo-sprite.webp" alt=""></i></span>
-                <span class="v-aux__l" style="--l:70.97;--t:46.23;--w:47.654;--h:52.28;--iw:42.159;--ih:52.568;--sl:-249.6%;--st:-243.4%;--sw:598.5%"><i><img src="assets/aux-logo-sprite.webp" alt=""></i></span>
-                <span class="v-aux__l" style="--l:107.4;--t:46.23;--w:46.603;--h:52.28;--iw:41.108;--ih:52.568;--sl:-464.02%;--st:-243.14%;--sw:613.81%"><i><img src="assets/aux-logo-sprite.webp" alt=""></i></span>
-              </div>
-              <ul class="v-aux__tracks">
-                <li><img class="v-aux__art" src="assets/aux-track-1.webp" alt=""><span class="v-aux__text"><span>Summer Walker</span><b>Body</b></span><span class="v-aux__btn"><img src="assets/icon-play.svg" width="16" height="16" alt=""></span></li>
-                <li><img class="v-aux__art" src="assets/aux-track-2.webp" alt=""><span class="v-aux__text"><span>Isiaah Falls</span><b>Butterflies</b></span><span class="v-aux__btn"><img src="assets/icon-play.svg" width="16" height="16" alt=""></span></li>
-                <li><img class="v-aux__art" src="assets/aux-track-3.webp" alt=""><span class="v-aux__text"><span>Sinead Harnett</span><b>If you just let me</b></span><span class="v-aux__btn"><img src="assets/icon-play.svg" width="16" height="16" alt=""></span></li>
-                <li class="v-aux__make"><span class="v-aux__art v-aux__art--empty"></span><span class="v-aux__text"><b>Make it a mixtape</b></span><span class="v-aux__btn v-aux__btn--plain"><img src="assets/icon-plus-circle.svg" width="24" height="24" alt=""></span></li>
-              </ul>
-              <!-- From the aux app's "Make it a mixtape" search (sync/): the list dims and the field zooms up out of the row to fill the card -->
-              <span class="v-aux__slot"></span>
-              <span class="v-aux__dim"></span>
-              <div class="v-aux__field">
-                <img src="assets/aux-search.svg" width="20" height="20" alt="">
-                <span class="v-aux__query"><span class="v-aux__placeholder">Search for a track to make it a mixtape</span><span class="v-aux__typed"><i>S</i><i>u</i><i>m</i><i>m</i><i>e</i><i>r</i><i>&nbsp;</i><i>W</i><i>a</i><i>l</i><i>k</i><i>e</i><i>r</i></span><span class="v-aux__caret"></span></span>
-              </div>
-              <!-- The picked track: shows under the field, then drops into the list -->
-              <div class="v-aux__pill"><span class="v-aux__badge">Your add</span><img class="v-aux__art" src="assets/aux-track-1.webp" alt=""><span class="v-aux__text"><span>Summer Walker ft. Bryson Tiller</span><b>Playing Games</b></span><span class="v-aux__btn"><img src="assets/icon-play.svg" width="16" height="16" alt=""></span></div>
-            </div>
+          <a class="card__link" href="#" data-case="study-3"><!-- TODO: password-protected case study URL -->
+            <div class="card__visual v-empty" aria-hidden="true"><span>[Case study visual]</span></div>
             <div class="card__caption">
-              <h3>aux</h3>
-              <p>Design craft, systems, and front-end engineering with AI</p>
+              <h3>[Case study]</h3>
+              <p>[One line on what you owned]</p>
               <p class="card__meta">[Role] · [Scope] · [Year]</p>
               <p class="card__lock"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path fill="currentColor" d="M3.5 5V3.75a2.5 2.5 0 0 1 5 0V5H9a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h.5Zm1 0h3V3.75a1.5 1.5 0 0 0-3 0V5Z"/></svg>Password protected</p>
             </div>
           </a>
         </li>
       </ul>
+    </section>
+
+    <!-- aux gets its own band: the builds-with-AI story (Figma 912:1795 art) -->
+    <section class="build" id="ai" aria-labelledby="build-title">
+      <a class="card__link build__link" href="#" data-case="aux"><!-- TODO: password-protected case study URL -->
+        <div class="build__text">
+          <h2 class="section-title" id="build-title">I build with AI, too</h2>
+          <div class="card__caption">
+            <h3>aux</h3>
+            <p>Design craft, systems, and front-end engineering with AI</p>
+            <p class="build__line">[One line on what you built and what AI changed about how you work]</p>
+            <p class="card__meta">[Role] · [Scope] · [Year]</p>
+            <p class="card__lock"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path fill="currentColor" d="M3.5 5V3.75a2.5 2.5 0 0 1 5 0V5H9a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h.5Zm1 0h3V3.75a1.5 1.5 0 0 0-3 0V5Z"/></svg>Password protected</p>
+          </div>
+        </div>
+        <div class="card__visual v-aux" aria-hidden="true" data-motion="aux">
+          <img class="v-aux__clouds" src="assets/aux-clouds.svg" alt="">
+          <!-- Logo and tracklist scroll together (the logo is moved on its own so its multiply blend still reaches the sky); the fourth row, "Make it a mixtape", sits under the fold (Figma 912:1796 is 545 tall) -->
+          <div class="v-aux__logo">
+            <span class="v-aux__l" style="--l:29;--t:46;--w:54.301;--h:52.506;--iw:48.782;--ih:52.795;--sl:-40.04%;--st:-243.4%;--sw:519.48%"><i><img src="assets/aux-logo-sprite.webp" alt=""></i></span>
+            <span class="v-aux__l" style="--l:70.97;--t:46.23;--w:47.654;--h:52.28;--iw:42.159;--ih:52.568;--sl:-249.6%;--st:-243.4%;--sw:598.5%"><i><img src="assets/aux-logo-sprite.webp" alt=""></i></span>
+            <span class="v-aux__l" style="--l:107.4;--t:46.23;--w:46.603;--h:52.28;--iw:41.108;--ih:52.568;--sl:-464.02%;--st:-243.14%;--sw:613.81%"><i><img src="assets/aux-logo-sprite.webp" alt=""></i></span>
+          </div>
+          <ul class="v-aux__tracks">
+            <li><img class="v-aux__art" src="assets/aux-track-1.webp" alt=""><span class="v-aux__text"><span>Summer Walker</span><b>Body</b></span><span class="v-aux__btn"><img src="assets/icon-play.svg" width="16" height="16" alt=""></span></li>
+            <li><img class="v-aux__art" src="assets/aux-track-2.webp" alt=""><span class="v-aux__text"><span>Isiaah Falls</span><b>Butterflies</b></span><span class="v-aux__btn"><img src="assets/icon-play.svg" width="16" height="16" alt=""></span></li>
+            <li><img class="v-aux__art" src="assets/aux-track-3.webp" alt=""><span class="v-aux__text"><span>Sinead Harnett</span><b>If you just let me</b></span><span class="v-aux__btn"><img src="assets/icon-play.svg" width="16" height="16" alt=""></span></li>
+            <li class="v-aux__make"><span class="v-aux__art v-aux__art--empty"></span><span class="v-aux__text"><b>Make it a mixtape</b></span><span class="v-aux__btn v-aux__btn--plain"><img src="assets/icon-plus-circle.svg" width="24" height="24" alt=""></span></li>
+          </ul>
+          <!-- From the aux app's "Make it a mixtape" search (sync/): the list dims and the field zooms up out of the row to fill the card -->
+          <span class="v-aux__slot"></span>
+          <span class="v-aux__dim"></span>
+          <div class="v-aux__field">
+            <img src="assets/aux-search.svg" width="20" height="20" alt="">
+            <span class="v-aux__query"><span class="v-aux__placeholder">Search for a track to make it a mixtape</span><span class="v-aux__typed"><i>S</i><i>u</i><i>m</i><i>m</i><i>e</i><i>r</i><i>&nbsp;</i><i>W</i><i>a</i><i>l</i><i>k</i><i>e</i><i>r</i></span><span class="v-aux__caret"></span></span>
+          </div>
+          <!-- The picked track: shows under the field, then drops into the list -->
+          <div class="v-aux__pill"><span class="v-aux__badge">Your add</span><img class="v-aux__art" src="assets/aux-track-1.webp" alt=""><span class="v-aux__text"><span>Summer Walker ft. Bryson Tiller</span><b>Playing Games</b></span><span class="v-aux__btn"><img src="assets/icon-play.svg" width="16" height="16" alt=""></span></div>
+        </div>
+      </a>
     </section>
 
     <!-- Figma 911:1668 more work strip (no title), grey boxes until filled -->

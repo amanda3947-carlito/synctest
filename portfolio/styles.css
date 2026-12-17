@@ -207,6 +207,18 @@ main, .site-header, .site-footer { width: 100%; max-width: calc(var(--max) + 2 *
 .v-aux__btn--plain img { width: calc(24 * var(--u)); height: calc(24 * var(--u)); }
 
 /* ---------- More work strip (911:1668): 430 / 443 / 643 columns ---------- */
+/* Card 3 placeholder until the third study lands */
+.v-empty { display: flex; align-items: center; justify-content: center; background: var(--grey-box); }
+.v-empty > span { position: static; font-size: 14px; color: var(--grey-ink); }
+
+/* aux band: text in the first card column, art across the other two */
+.build { margin-top: clamp(72px, 8.28vw, 143px); }
+.build__link { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+.build__text { display: flex; flex-direction: column; justify-content: space-between; gap: 32px; }
+.build__text .card__caption { margin-top: 0; }
+.build__line { margin-top: 8px; color: var(--muted); }
+.build .card__visual { grid-column: 2 / -1; }
+
 .more { margin-top: clamp(72px, 8.28vw, 143px); }
 .bento {
   display: grid; gap: var(--gap);
@@ -243,6 +255,10 @@ main, .site-header, .site-footer { width: 100%; max-width: calc(var(--max) + 2 *
 /* ---------- Mobile (390 target): no Figma frame yet, stacks the desktop ---------- */
 @media (max-width: 900px) {
   .cards { grid-template-columns: 1fr; gap: 48px; }
+  .build__link { grid-template-columns: 1fr; }
+  .build .card__visual { grid-column: auto; order: 1; }
+  .build__text { display: contents; }
+  .build__text .card__caption { order: 2; }
   .card__caption { margin-top: 16px; }
   .lead__points { grid-template-columns: 1fr; gap: 24px; }
   .bento { grid-template-columns: 1fr 1fr; grid-template-rows: none; aspect-ratio: auto; }

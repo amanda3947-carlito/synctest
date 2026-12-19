@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bumble case study, Amanda Smith</title>
+  <meta name="claude:search" content="A case study page scaffold for a design leader portfolio: owning the Bumble member journey end to end. Big typographic title, a role and scope row, seven sections from the bet to what comes next, with grey boxes standing in for visuals.">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Bumble: owning a complex consumer app, end to end.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Figma fonts. Auge (hero sentence 2 + wordmark) is a commercial face: Fraunces stands in until licensed files land in fonts/ -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,800&family=Gentium+Plus:wght@400;700&family=IBM+Plex+Sans:wght@400;600&family=Inter:wght@500&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="case.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- Same header as the homepage; links go back to its sections -->
+  <header class="site-header">
+    <a class="site-header__mark" href="index.html" aria-label="Amanda Smith, home">
+      <svg width="33" height="33" viewBox="0 0 33 33" aria-hidden="true"><path transform="rotate(180 16.5 16.5)" fill="#333" d="M21.55 0.00h1.91v1.91h-1.91zM21.55 1.91h1.91v1.91h-1.91zM23.45 1.91h1.91v1.91h-1.91zM23.45 3.82h1.91v1.91h-1.91zM23.45 5.73h1.91v1.91h-1.91zM15.82 5.73h1.91v1.91h-1.91zM23.45 7.64h1.91v1.91h-1.91zM13.91 7.64h1.91v1.91h-1.91zM23.45 9.55h1.91v1.91h-1.91zM12.00 9.55h1.91v1.91h-1.91zM23.45 11.45h1.91v1.91h-1.91zM12.00 11.45h1.91v1.91h-1.91zM17.73 3.82h1.91v1.91h-1.91zM25.36 3.82h1.91v1.91h-1.91zM25.36 5.73h1.91v1.91h-1.91zM17.73 5.73h1.91v1.91h-1.91zM25.36 7.64h1.91v1.91h-1.91zM15.82 7.64h1.91v1.91h-1.91zM25.36 9.55h1.91v1.91h-1.91zM13.91 9.55h1.91v1.91h-1.91zM25.36 11.45h1.91v1.91h-1.91zM13.91 11.45h1.91v1.91h-1.91zM25.36 13.36h1.91v1.91h-1.91zM13.91 13.36h1.91v1.91h-1.91zM27.27 5.73h1.91v1.91h-1.91zM19.64 5.73h1.91v1.91h-1.91zM27.27 7.64h1.91v1.91h-1.91zM17.73 7.64h1.91v1.91h-1.91zM27.27 9.55h1.91v1.91h-1.91zM15.82 9.55h1.91v1.91h-1.91zM27.27 11.45h1.91v1.91h-1.91zM15.82 11.45h1.91v1.91h-1.91zM27.27 13.36h1.91v1.91h-1.91zM15.82 13.36h1.91v1.91h-1.91zM29.18 7.64h1.91v1.91h-1.91zM19.64 7.64h1.91v1.91h-1.91zM29.18 9.55h1.91v1.91h-1.91zM17.73 9.55h1.91v1.91h-1.91zM29.18 11.45h1.91v1.91h-1.91zM17.73 11.45h1.91v1.91h-1.91zM29.18 13.36h1.91v1.91h-1.91zM17.73 13.36h1.91v1.91h-1.91zM31.09 9.55h1.91v1.91h-1.91zM19.64 9.55h1.91v1.91h-1.91zM31.09 11.45h1.91v1.91h-1.91zM19.64 11.45h1.91v1.91h-1.91zM19.64 3.82h1.91v1.91h-1.91zM19.64 1.91h1.91v1.91h-1.91zM21.55 3.82h1.91v1.91h-1.91zM21.55 5.73h1.91v1.91h-1.91zM21.55 7.64h1.91v1.91h-1.91zM21.55 9.55h1.91v1.91h-1.91zM21.55 11.45h1.91v1.91h-1.91zM21.55 13.36h1.91v1.91h-1.91zM21.55 15.27h1.91v1.91h-1.91zM21.55 17.18h1.91v1.91h-1.91zM23.45 17.18h1.91v1.91h-1.91zM23.45 19.09h1.91v1.91h-1.91zM17.73 19.09h1.91v1.91h-1.91zM25.36 19.09h1.91v1.91h-1.91zM19.64 19.09h1.91v1.91h-1.91zM19.64 17.18h1.91v1.91h-1.91zM21.55 19.09h1.91v1.91h-1.91z"/></svg>
+    </a>
+    <p class="site-header__name">Amanda Smith</p>
+    <nav class="site-header__nav" aria-label="Main">
+      <a href="index.html#work">Work</a>
+      <a href="index.html#leadership">Leadership</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Bumble case study scaffold. Section order is the outline we agreed;
+       brackets are for Amanda to fill, grey boxes are visuals to come. -->
+  <main id="main" class="case">
+    <a class="case__back" href="index.html#work">← Work</a>
+
+    <header class="case__intro">
+      <p class="case__name">Bumble</p>
+      <h1 class="case__title">Owning a complex consumer app, end to end.</h1>
+      <dl class="case__facts">
+        <div><dt>Role</dt><dd>[Role]</dd></div>
+        <div><dt>Scope</dt><dd>[Scope]</dd></div>
+        <div><dt>Team</dt><dd>[Team]</dd></div>
+        <div><dt>Year</dt><dd>[Year]</dd></div>
+      </dl>
+      <p class="card__lock case__lock"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path fill="currentColor" d="M3.5 5V3.75a2.5 2.5 0 0 1 5 0V5H9a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h.5Zm1 0h3V3.75a1.5 1.5 0 0 0-3 0V5Z"/></svg>Password protected</p>
+    </header>
+
+    <figure class="case__fig case__fig--hero"><div class="case__box">[Hero visual]</div></figure>
+
+    <section class="case__sec" aria-labelledby="s-bet">
+      <h2 class="case__h" id="s-bet">The bet</h2>
+      <div class="case__body">
+        <p class="case__lede">Owning the whole member journey, not one feature.</p>
+        <p>[What was broken or fragmented when you came in]</p>
+      </div>
+    </section>
+
+    <section class="case__sec" aria-labelledby="s-scope">
+      <h2 class="case__h" id="s-scope">The scope</h2>
+      <div class="case__body">
+        <ul class="scope case__nums">
+          <li><span class="scope__num">5</span><span class="scope__label">orgs</span></li>
+          <li><span class="scope__num">200+</span><span class="scope__label">engineers</span></li>
+          <li><span class="scope__num">[00]</span><span class="scope__label">[members / markets]</span></li>
+          <li><span class="scope__num">[00]</span><span class="scope__label">[team size you lead]</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="case__sec" aria-labelledby="s-setup">
+      <h2 class="case__h" id="s-setup">How I set it up</h2>
+      <div class="case__body">
+        <p>[How you shaped the teams, the charters and who owned what across the journey]</p>
+        <ul class="case__list">
+          <li>[A move that changed how the org worked]</li>
+          <li>[Another move that changed how the org worked]</li>
+        </ul>
+      </div>
+      <figure class="case__fig"><div class="case__box">[Org or journey map]</div></figure>
+    </section>
+
+    <section class="case__sec" aria-labelledby="s-work">
+      <h2 class="case__h" id="s-work">The work</h2>
+      <div class="case__body">
+        <p>[One line framing the moments below]</p>
+      </div>
+      <ul class="case__moments">
+        <li><figure class="case__fig"><div class="case__box">[Visual: voice prompts]</div><figcaption>[Moment] · [What you decided] · [Why]</figcaption></figure></li>
+        <li><figure class="case__fig"><div class="case__box">[Visual: Make your Move]</div><figcaption>[Moment] · [What you decided] · [Why]</figcaption></figure></li>
+        <li><figure class="case__fig"><div class="case__box">[Visual]</div><figcaption>[Moment] · [What you decided] · [Why]</figcaption></figure></li>
+      </ul>
+    </section>
+
+    <section class="case__sec" aria-labelledby="s-call">
+      <h2 class="case__h" id="s-call">The hard call</h2>
+      <div class="case__body">
+        <p class="case__quote">[The decision where you pushed back or changed direction, in one line]</p>
+        <p>[What was at stake, what you did, how it played out]</p>
+      </div>
+    </section>
+
+    <section class="case__sec" aria-labelledby="s-changed">
+      <h2 class="case__h" id="s-changed">What changed</h2>
+      <div class="case__body">
+        <ul class="scope case__nums">
+          <li><span class="scope__num">[00]</span><span class="scope__label">[Metric]</span></li>
+          <li><span class="scope__num">[00]</span><span class="scope__label">[Metric]</span></li>
+          <li><span class="scope__num">[00]</span><span class="scope__label">[Metric]</span></li>
+        </ul>
+        <p>[One line on the team or the craft bar]</p>
+      </div>
+    </section>
+
+    <section class="case__sec" aria-labelledby="s-next">
+      <h2 class="case__h" id="s-next">What I’d do next</h2>
+      <div class="case__body">
+        <p>[A short, honest close]</p>
+      </div>
+    </section>
+
+    <nav class="case__more" aria-label="More case studies">
+      <a href="index.html#work"><span>Next case study</span><b>Chase →</b></a><!-- TODO: Chase case study URL -->
+    </nav>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <h2 class="site-footer__title">Contact</h2>
+    <ul class="site-footer__links">
+      <li><a href="mailto:[email]">[email]</a></li>
+      <li><a href="#">LinkedIn</a><!-- TODO: LinkedIn URL --></li>
+    </ul>
+  </footer>
+</body>
+</html>

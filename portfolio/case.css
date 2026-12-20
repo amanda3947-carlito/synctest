@@ -72,13 +72,13 @@
   .case__moments--2 { grid-template-columns: 1fr; }
 }
 
-/* ---------- Bumble page (Figma 922:65706) ---------- */
+/* ---------- Case pages with a band of screens up top (Bumble 922:65706, Facebook follows it) ---------- */
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* Yellow band of screens runs under the header, edge to edge */
-.page-bumble .site-header { background: transparent; transition: background-color .2s ease; }
-.page-bumble .site-header.is-solid { background: var(--bg); }
-.case-hero { margin-top: calc(-1 * var(--hh, 120px)); padding-top: var(--hh, 120px); background: #ffd93a; overflow: hidden; }
+.page-band .site-header { background: transparent; transition: background-color .2s ease; }
+.page-band .site-header.is-solid { background: var(--bg); }
+.case-hero { margin-top: calc(-1 * var(--hh, 120px)); padding-top: var(--hh, 120px); background: var(--band, #ffd93a); overflow: hidden; }
 .case-hero img { width: 100%; max-width: 1728px; height: auto; margin-inline: auto; }
 
 .case__facts--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 750px; }
@@ -119,3 +119,8 @@
   .journey__loop { display: none; }
   .case__body--sub { grid-column: 1; }
 }
+
+/* Facebook: the explorations are a wide picture on their own grey */
+.case__wide { grid-column: 1 / -1; margin-top: clamp(32px, 4vw, 64px); }
+.case__wide img { width: 100%; height: auto; border-radius: var(--radius); }
+.case__shot--chart img { max-width: none; }

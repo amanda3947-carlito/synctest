@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Facebook case study, Amanda Smith</title>
-  <meta name="claude:search" content="A case study page for a design leader portfolio: unlocking monetization on Facebook by treating ads as one system across Feed, Watch, Reels and Search. Big typographic title, a role and team row, seven sections from the bet to what comes next, with grey boxes standing in for visuals.">
+  <meta name="claude:search" content="A case study page for a design leader portfolio: unlocking monetization on Facebook by treating ads as one system across Feed, Watch, Reels and Search. A band of ads up top, the bet, scope numbers, the team set-up, the anatomy of a single image ad and explorations, results shown as increases, and reflections.">
   <meta name="robots" content="noindex">
   <meta name="description" content="Facebook: unlocking monetization by designing ads as a system.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="case.css">
 </head>
-<body>
+<body class="page-band" style="--band:#fff">
   <a class="skip" href="#main">Skip to content</a>
 
   <!-- Same header as the homepage; links go back to its sections -->
@@ -31,25 +31,23 @@
     </nav>
   </header>
 
-  <!-- Facebook case study. Same format as bumble.html. Copy comes from the
-       Figma case study frame (Amanda S – Case studies, 1:46542); brackets are
-       still to fill, grey boxes are visuals to come (labelled with the Figma art). -->
+  <!-- Facebook case study, in the same structure as bumble.html (Bumble Figma 922:65706).
+       Copy and visuals from the Figma case study frame (Amanda S – Case studies, 1:46542). -->
+  <div class="case-hero" aria-hidden="true">
+    <img src="assets/fb/fb-hero.webp" width="1440" height="824" alt="">
+  </div>
+
   <main id="main" class="case">
     <a class="case__back" href="index.html#work">← Work</a>
 
     <header class="case__intro">
       <p class="case__name">Facebook</p>
-      <h1 class="case__title">Unlocking monetization on Facebook.</h1>
-      <dl class="case__facts">
+      <h1 class="case__title">Unlocking monetization on Facebook</h1>
+      <dl class="case__facts case__facts--2">
         <div><dt>Role</dt><dd>Senior Design Manager</dd></div>
-        <div><dt>Scope</dt><dd>Facebook App Monetization</dd></div>
-        <div><dt>Team</dt><dd>9 designers</dd></div>
         <div><dt>Year</dt><dd>2020–2021</dd></div>
       </dl>
-      <p class="card__lock case__lock"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path fill="currentColor" d="M3.5 5V3.75a2.5 2.5 0 0 1 5 0V5H9a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h.5Zm1 0h3V3.75a1.5 1.5 0 0 0-3 0V5Z"/></svg>Password protected</p>
     </header>
-
-    <figure class="case__fig case__fig--hero"><div class="case__box case__box--img case__box--bleed" style="aspect-ratio:1440/824"><img src="assets/fb/fb-hero.webp" width="1440" height="824" alt="Three single image ads in the Facebook feed: a Nike shoe ad, an OnlyNY ad with a product carousel and a Joybird ad."></div></figure>
 
     <section class="case__sec" aria-labelledby="s-bet">
       <h2 class="case__h" id="s-bet">The bet</h2>
@@ -63,75 +61,74 @@
     <section class="case__sec" aria-labelledby="s-scope">
       <h2 class="case__h" id="s-scope">The scope</h2>
       <div class="case__body">
-        <p>Within Facebook App Monetization I operated as a Senior Design Manager. I managed the work and careers of 9 designers who worked alongside 6 product managers, ~35 engineers and 7 data scientists and researchers.</p>
         <ul class="scope case__nums">
-          <li><span class="scope__num">9</span><span class="scope__label">designers</span></li>
-          <li><span class="scope__num">6</span><span class="scope__label">product managers</span></li>
-          <li><span class="scope__num">~35</span><span class="scope__label">engineers</span></li>
-          <li><span class="scope__num">7</span><span class="scope__label">data scientists and researchers</span></li>
+          <li><span class="scope__num">9</span><span class="scope__label">Designers</span></li>
+          <li><span class="scope__num">6</span><span class="scope__label">Product managers</span></li>
+          <li><span class="scope__num">~35</span><span class="scope__label">Engineers</span></li>
+          <li><span class="scope__num">7</span><span class="scope__label">Data scientists and researchers</span></li>
         </ul>
       </div>
     </section>
 
     <section class="case__sec" aria-labelledby="s-setup">
-      <h2 class="case__h" id="s-setup">How I set it up</h2>
+      <h2 class="case__h" id="s-setup">The set-up</h2>
       <div class="case__body">
-        <p>To drive an ad formats system, I brought the two teams I managed together: Surface Design, responsible for ads on each monetized surface (off Feed), and Ad Formats, responsible for Feed ads.</p>
-        <ul class="case__list">
-          <li><b>Horizontal design and product leads.</b> Despite design coming together in one team, cross-functional teams were still aligned to two separate orgs. To make an ad format system work, Design and PM both allocated horizontal leads who operated in both orgs and kept things consistent across them.</li>
-          <li><b>A vision sprint.</b> Given the number of stakeholders and the size of the team, we split the work into meaningful chunks. Design ran a vision sprint that brought key XFN stakeholders in at decision-making moments, so the team could drive a first pass at a 2-year vision faster.</li>
-          <li><b>Mixed rhythms of business.</b> Instead of Feed ads, Search ads, Watch ads and so on only meeting with each other, we created smaller groups with lead representatives from each surface. They acted as final decision makers, and could compare test data and new ideas across surfaces to land on the best system update candidates.</li>
-        </ul>
+        <p class="case__lede">To drive an ad formats system, I brought the two teams I managed together: Surface Design, responsible for ads on each monetized surface (off Feed), and Ad Formats, responsible for Feed ads</p>
+        <p>Despite design coming together in one team, cross-functional teams were still aligned to two separate orgs. To make an ad format system work, Design and PM both allocated horizontal leads who operated in both orgs and kept things consistent across them.</p>
+        <p>Given the number of stakeholders and the size of the team, we split the work into meaningful chunks. Design ran a vision sprint that brought key XFN stakeholders in at decision-making moments, so the team could drive a first pass at a 2-year vision faster.</p>
+        <p>Instead of Feed ads, Search ads, Watch ads and so on only meeting with each other, we created smaller groups with lead representatives from each surface. They acted as final decision makers, and could compare test data and new ideas across surfaces to land on the best system update candidates.</p>
       </div>
-      <figure class="case__fig"><div class="case__box case__box--img" style="aspect-ratio:1280/540"><img src="assets/fb/fb-team.webp" width="1200" height="459" loading="lazy" alt="Team structure chart: design, product management, engineering and product growth headcount across Feed, Watch, Reels and Search, with horizontal design and product leads spanning every surface."></div></figure>
+      <figure class="case__fig case__wide"><div class="case__shot case__shot--chart"><img src="assets/fb/fb-team.webp" width="1200" height="459" loading="lazy" alt="Team structure chart: design, product management, engineering and product growth headcount across Feed, Watch, Reels and Search, with horizontal design and product leads spanning every surface."></div></figure>
     </section>
 
     <section class="case__sec" aria-labelledby="s-work">
       <h2 class="case__h" id="s-work">The work</h2>
       <div class="case__body">
+        <p class="case__lede">[One line on the work]</p>
         <p>Initial audits showed that each format matched its surface’s organic content, but across formats and surfaces, key details like CTAs and metadata varied in placement and interactivity. The more ads mimicked the organic content around them, the more likely users were to experience ad blindness. Bigger changes like button color or size were quickly adapted to, and users would ‘tune out’ ads as they scrolled.</p>
         <p>Data pointed us at two things. Brand awareness campaigns made up over half of all campaigns created in Ads Manager. And single image ads were both the most used by advertisers and the most performant ad format on the Home Feed.</p>
         <p>So the team explored options across the header, footer and metadata, streamlining how much information was shown to reduce cognitive load. With the focus on brand awareness, the goal was to be memorable and capture people’s attention without creating ad blindness.</p>
       </div>
-      <ul class="case__moments case__moments--2">
-        <li><figure class="case__fig"><div class="case__box case__box--img" style="aspect-ratio:1"><img src="assets/fb/fb-anatomy.webp" width="726" height="858" loading="lazy" alt="Anatomy of a single image ad, labelled: header with profile photo and sponsored label, copy, single media attachment, footer with metadata and call to action, the feedback bar, and a product carousel footer option."></div><figcaption>The components of a single image ad · [What you decided] · [Why]</figcaption></figure></li>
-        <li><figure class="case__fig"><div class="case__box case__box--img" style="aspect-ratio:1"><img src="assets/fb/fb-clutter.webp" width="481" height="947" loading="lazy" alt="Five examples of busy, text-heavy ad creative from different businesses."></div><figcaption>Cluttered ad creative: changes couldn’t interfere with a business’s creative · [What you decided]</figcaption></figure></li>
+      <ul class="case__moments case__moments--2 case__shots">
+        <li><figure class="case__fig">
+          <div class="case__shot"><img src="assets/fb/fb-anatomy.webp" width="726" height="858" loading="lazy" alt="Anatomy of a single image ad, labelled: header with profile photo and sponsored label, copy, single media attachment, footer with metadata and call to action, the feedback bar, and a product carousel footer option."></div>
+          <figcaption><b>Anatomy of a Facebook ad:</b> the components of a single image ad · [What you decided] · [Why]</figcaption>
+        </figure></li>
+        <li><figure class="case__fig">
+          <div class="case__shot"><img src="assets/fb/fb-clutter.webp" width="481" height="947" loading="lazy" alt="Five examples of busy, text-heavy ad creative from different businesses."></div>
+          <figcaption><b>Cluttered ad creative,</b> a critical consideration to make sure changes didn’t interfere with a business’s creative · [What you decided]</figcaption>
+        </figure></li>
       </ul>
-      <figure class="case__fig"><div class="case__box case__box--img case__box--bleed" style="aspect-ratio:1440/1015"><img src="assets/fb/fb-explore.webp" width="1440" height="1015" loading="lazy" alt="Explorations of the header, footer and metadata across several versions of a Nike single image ad."></div><figcaption>[Moment] · [What you decided] · [Why]</figcaption></figure>
-    </section>
-
-    <section class="case__sec" aria-labelledby="s-call">
-      <h2 class="case__h" id="s-call">The hard call</h2>
-      <div class="case__body">
-        <p class="case__quote">[The decision where you pushed back or changed direction, in one line]</p>
-        <p>[What was at stake, what you did, how it played out]</p>
+      <figure class="case__fig case__wide"><img src="assets/fb/fb-explore.webp" width="1440" height="1015" loading="lazy" alt="Explorations of the header, footer and metadata across several versions of a Nike single image ad."><figcaption>[Moment] · [What you decided] · [Why]</figcaption></figure>
+      <div class="case__body case__body--sub">
+        <h3 class="case__lede">Final direction</h3>
+        <ul class="case__compare">
+          <li><figure class="case__fig"><div class="case__shot"><img src="assets/fb/fb-final-1.webp" width="806" height="1415" loading="lazy" alt="Single image ad for OnlyNY with a product carousel under the photo."></div></figure></li>
+          <li><figure class="case__fig"><div class="case__shot"><img src="assets/fb/fb-final-2.webp" width="810" height="1142" loading="lazy" alt="Single image ad for Joybird with the call to action over the photo."></div></figure></li>
+        </ul>
       </div>
     </section>
 
     <section class="case__sec" aria-labelledby="s-changed">
       <h2 class="case__h" id="s-changed">What changed</h2>
       <div class="case__body">
+        <p class="case__lede">The team exceeded all goals on this work for the year following the vision and roadmapping:</p>
         <ul class="case__ups">
           <li><span aria-hidden="true">↑</span> Ad impressions in initial tests and the first phase launch</li>
           <li><span aria-hidden="true">↑</span> CTR across brand awareness campaigns in the first 3 months</li>
           <li><span aria-hidden="true">↑</span> CVR and iRev</li>
         </ul>
-        <p>The team exceeded all goals on this work for the year following the vision and roadmapping.</p>
-        <p>Bringing the team together this way was a step toward unification that later became a huge focus for the app. Systematic back-end updates paved the way for broader Facebook design system changes in the years that followed. Longer sprint cycles and collaboration across orgs let the team learn more, faster, and so drive results faster.</p>
       </div>
-      <figure class="case__fig"><div class="case__box case__box--img case__box--pair"><img src="assets/fb/fb-final-1.webp" width="806" height="1415" loading="lazy" alt="Single image ad for OnlyNY with a product carousel under the photo."><img src="assets/fb/fb-final-2.webp" width="810" height="1142" loading="lazy" alt="Single image ad for Joybird with the call to action over the photo."></div></figure>
     </section>
 
-    <section class="case__sec" aria-labelledby="s-next">
-      <h2 class="case__h" id="s-next">What I’d do next</h2>
+    <section class="case__sec" aria-labelledby="s-reflect">
+      <h2 class="case__h" id="s-reflect">Reflections</h2>
       <div class="case__body">
+        <p class="case__lede">Bringing the team together this way was a step toward unification that later became a huge focus for the app.</p>
+        <p>Systematic back-end updates paved the way for broader Facebook design system changes in the years that followed. Longer sprint cycles and collaboration across orgs let the team learn more, faster, and so drive results faster.</p>
         <p>We got leadership support for the vision, but realizing it was hard. When big changes landed across the app, the vision had to shift to keep up. We learned that a 1-year vision would create a better shot at implementation. Looking only a year out might not sound like much of a vision, but adapting to the org and to changing tech and user needs gives designers and their partners a better chance at real experience and business wins.</p>
       </div>
     </section>
-
-    <nav class="case__more" aria-label="More case studies">
-      <a href="bumble.html"><span>Next case study</span><b>Bumble →</b></a>
-    </nav>
   </main>
 
   <footer class="site-footer" id="contact">
@@ -141,5 +138,15 @@
       <li><a href="#">LinkedIn</a><!-- TODO: LinkedIn URL --></li>
     </ul>
   </footer>
+  <script>
+    {
+      const header = document.querySelector('.site-header'), hero = document.querySelector('.case-hero');
+      const size = () => document.documentElement.style.setProperty('--hh', header.offsetHeight + 'px');
+      const tint = () => header.classList.toggle('is-solid', hero.getBoundingClientRect().bottom <= header.offsetHeight);
+      size(); tint();
+      addEventListener('resize', () => { size(); tint(); });
+      addEventListener('scroll', tint, { passive: true });
+    }
+  </script>
 </body>
 </html>

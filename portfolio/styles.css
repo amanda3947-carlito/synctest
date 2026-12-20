@@ -226,6 +226,13 @@ main, .site-header, .site-footer { width: 100%; max-width: calc(var(--max) + 2 *
 .v-aux__stage { left: calc(258.5 * var(--u)); top: 0; width: calc(502 * var(--u)); height: 100%; }
 .v-aux__stage > * { position: absolute; }
 .v-sky__clouds { left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(599.6 * var(--u)); height: calc(485.6 * var(--u)); max-width: none; }
+/* Illustrations bob gently; they sit under the dim and the tracklist, so the hover animation plays on top */
+.v-sky__ill { left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u)); max-width: none; animation: sky-float var(--dur) ease-in-out var(--d) infinite; }
+@keyframes sky-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(calc(-8 * var(--u))) rotate(2deg); }
+}
+@media (prefers-reduced-motion: reduce) { .v-sky__ill { animation: none; } }
 
 /* Card 2: Facebook (922:64152), a 500 x 339 stage zoomed in on the bottom of an OnlyNY ad.
    The ad sits at (48, -297); motion.js slides the UFI down 145 and uncovers the products behind it. */
@@ -286,6 +293,9 @@ main, .site-header, .site-footer { width: 100%; max-width: calc(var(--max) + 2 *
   .build .card__visual { aspect-ratio: 502 / 339; }
   .v-sky { --u: calc(100cqw / 502); }
   .v-aux__stage { left: 0; }
+  /* Phones: only the open sky above the tracklist is free, so a smaller heart and note sit there and the other two step out */
+  .v-sky__ill:nth-of-type(n) { display: none; }
+  .v-sky__ill--sm { display: block !important; left: calc(var(--sx) * var(--u)); top: calc(var(--sy) * var(--u)); width: calc(var(--sw) * var(--u)); height: auto; }
   .card__caption { margin-top: 16px; }
   .lead__points { grid-template-columns: 1fr; gap: 24px; }
 }

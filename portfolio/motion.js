@@ -120,6 +120,21 @@
     ];
   }
 
+  /* ---------- Facebook: the ad expands ---------- */
+  /* Figma prototype 996:71933 to 996:72023: after 1s, 350ms linear. The UFI slides
+     down 145 and uncovers the product row behind it, in step; Shop now turns gold. */
+  const FB_DELAY = 1000, FB_MS = 350;
+  function playFb(card) {
+    const u = card.clientWidth / 500;   // this stage is 500 wide in Figma
+    const T = FB_DELAY + FB_MS;
+    const q = s => card.querySelector(s);
+    return [
+      track(q('.v-fb__ufi'), T, [[FB_DELAY, { transform: 'translateY(0px)' }], [T, { transform: `translateY(${145 * u}px)` }]]),
+      track(q('.v-fb__products'), T, [[FB_DELAY, { clipPath: 'inset(0px 0px 100% 0px)' }], [T, { clipPath: 'inset(0px 0px 0% 0px)' }]]),
+      track(q('.v-fb__btn'), T, [[FB_DELAY, { backgroundColor: '#ffffff', color: '#050505' }], [T, { backgroundColor: '#b39f5f', color: '#f3f3f3' }]]),
+    ];
+  }
+
   /* ---------- aux: make it a mixtape ---------- */
   /* Beats (ms): 0-900 list scrolls to "Make it a mixtape", 1000-1250 its plus is
      tapped, 1150-1600 the list dims and the search field zooms up out of the row
@@ -207,6 +222,7 @@
 
   const TIMELINES = {
     bumble: { setup: setupBumble, play: playBumble },
+    fb: { play: playFb },
     finn: { play: playFinn },
     aux: { play: playAux },
   };
@@ -232,7 +248,7 @@
       // Freeze where each element is, drop the timeline, then ease from there to its CSS rest state
       const from = running.map(a => {
         const cs = getComputedStyle(a.effect.target);
-        return { el: a.effect.target, f: { transform: cs.transform, opacity: cs.opacity, clipPath: cs.clipPath } };
+        return { el: a.effect.target, f: { transform: cs.transform, opacity: cs.opacity, clipPath: cs.clipPath, backgroundColor: cs.backgroundColor, color: cs.color } };
       });
       running.forEach(a => a.cancel());
       running = [];
@@ -240,7 +256,7 @@
         const cs = getComputedStyle(el);
         // pieces that are hidden at rest (sheets, pills, badges) get out of the way quickly
         const quick = cs.opacity === '0' && f.opacity !== '0';
-        return el.animate([f, { transform: quick ? f.transform : cs.transform, opacity: cs.opacity, clipPath: cs.clipPath }], { duration: quick ? 160 : RETURN_MS, easing: EASE_OUT });
+        return el.animate([f, { transform: quick ? f.transform : cs.transform, opacity: cs.opacity, clipPath: cs.clipPath, backgroundColor: cs.backgroundColor, color: cs.color }], { duration: quick ? 160 : RETURN_MS, easing: EASE_OUT });
       });
     };
 

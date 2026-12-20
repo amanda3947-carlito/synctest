@@ -74,7 +74,7 @@ main, .site-header, .site-footer { width: 100%; max-width: calc(var(--max) + 2 *
 .f-gentium { font-family: var(--f-gentium); font-size: 1.0417em; } /* 75px against 72 */
 .f-gentium b { font-weight: 700; }
 
-/* ---------- Proof line (910:1504) + scope row ---------- */
+/* ---------- Proof line (910:1504) ---------- */
 .intro { margin-top: clamp(40px, 8.85vw, 153px); }
 .proof { max-width: 629px; font-size: clamp(18px, 1.39vw, 24px); line-height: 1.2; color: var(--ink-2); }
 .scope { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); max-width: 1100px; margin-top: clamp(40px, 4.17vw, 72px); }
@@ -86,7 +86,8 @@ main, .site-header, .site-footer { width: 100%; max-width: calc(var(--max) + 2 *
 .section-title { font-family: var(--f-anuphan); font-weight: 500; font-size: clamp(28px, 2.08vw, 36px); line-height: 1.2; color: var(--ink); }
 
 /* ---------- Selected work (912:1680) ---------- */
-.work { margin-top: clamp(72px, 10.2vw, 177px); }
+/* Figma 922:63960: no scope row; the proof line keeps a wide gap (329 at 1728) before Selected work */
+.work { margin-top: clamp(96px, 19.04vw, 329px); }
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); margin-top: 23px; }
 .card__link { display: block; border-radius: var(--radius); }
 .card__link:focus-visible { outline-offset: 6px; }
@@ -211,13 +212,45 @@ main, .site-header, .site-footer { width: 100%; max-width: calc(var(--max) + 2 *
 .v-empty { display: flex; align-items: center; justify-content: center; background: var(--grey-box); }
 .v-empty > span { position: static; font-size: 14px; color: var(--grey-ink); }
 
-/* aux band: text in the first card column, art across the other two */
+/* aux row (922:63960): logo and caption sit at the bottom of the first column, sky across the other two */
 .build { margin-top: clamp(72px, 8.28vw, 143px); }
 .build__link { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
-.build__text { display: flex; flex-direction: column; justify-content: space-between; gap: 32px; }
-.build__text .card__caption { margin-top: 0; }
-.build__line { margin-top: 8px; color: var(--muted); }
-.build .card__visual { grid-column: 2 / -1; }
+.build__text { display: flex; flex-direction: column; justify-content: flex-end; gap: clamp(20px, 1.8vw, 31px); }
+.build__text .card__caption { margin-top: 0; max-width: 507px; }
+.build .card__visual { grid-column: 2 / -1; aspect-ratio: 1019 / 339; }
+/* Wordmark (993:70605), 1.33x the old card logo */
+.build__logo { --u: 1.328px; position: relative; width: calc(125 * var(--u)); height: calc(52.8 * var(--u)); mix-blend-mode: multiply; }
+/* Sky (993:70597): two copies of the cloud art on a 1019 x 339 stage */
+.v-sky { --u: calc(100cqw / 1019); background: #dbeffe; border: 1px solid #2020201f; }
+.v-sky__clouds { left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(599.6 * var(--u)); height: calc(485.6 * var(--u)); max-width: none; }
+
+/* Card 2: Facebook (922:64152), a 500 x 339 stage zoomed in on the bottom of an OnlyNY ad.
+   The ad sits at (48, -297); motion.js slides the UFI down 145 and uncovers the products behind it. */
+.v-fb { --u: calc(100cqw / 500); background: linear-gradient(178deg, rgb(8 102 255 / .1) 2.37%, #1877f2 127.42%); border: 1px solid #2020201f; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-variation-settings: normal; }
+.v-fb__ad, .v-fb__products, .v-fb__ufi { left: calc(48 * var(--u)); width: calc(402 * var(--u)); background: #fff; }
+.v-fb__ad { top: calc(-297 * var(--u)); height: calc(499 * var(--u)); border-radius: calc(30 * var(--u)) calc(30 * var(--u)) 0 0; box-shadow: 0 4px 16px #0000001a; }
+.v-fb__media { position: absolute; inset: 0 0 auto; height: calc(493 * var(--u)); overflow: hidden; }
+.v-fb__photo { position: absolute; left: 0; top: calc(280 * var(--u)); width: 100%; height: calc(213 * var(--u)); }
+.v-fb__footer { position: absolute; left: calc(9 * var(--u)); top: calc(406 * var(--u)); width: calc(382 * var(--u)); height: calc(69 * var(--u)); padding: 0 calc(16 * var(--u)) 0 calc(20 * var(--u)); display: flex; align-items: center; gap: calc(10 * var(--u)); border-radius: calc(30 * var(--u)); background: #f8f9fbbf; -webkit-backdrop-filter: blur(4.75px); backdrop-filter: blur(4.75px); }
+.v-fb__text { flex: none; width: calc(248 * var(--u)); display: flex; flex-direction: column; gap: calc(5 * var(--u)); white-space: nowrap; }
+.v-fb__text span { font-size: calc(12 * var(--u)); line-height: calc(16 * var(--u)); color: #65676b; }
+.v-fb__text b { font-weight: 500; font-size: calc(14 * var(--u)); line-height: calc(16 * var(--u)); letter-spacing: -.24px; color: #050505; }
+.v-fb__btn { flex: none; display: grid; place-items: center; width: calc(86 * var(--u)); height: calc(34 * var(--u)); border-radius: calc(12 * var(--u)); background: #fff; font-weight: 600; font-size: calc(13 * var(--u)); line-height: calc(16 * var(--u)); letter-spacing: -.08px; color: #050505; white-space: nowrap; }
+.v-fb__products { top: calc(202 * var(--u)); height: calc(145 * var(--u)); clip-path: inset(0 0 100% 0); }
+.v-fb__products img { position: absolute; left: calc(var(--x) * var(--u)); top: calc(9 * var(--u)); width: calc(var(--w) * var(--u)); height: calc(121 * var(--u)); border-radius: calc(20 * var(--u)); object-fit: cover; }
+.v-fb__ufi { top: calc(202 * var(--u)); height: calc(92 * var(--u)); display: flex; flex-direction: column; align-items: center; border-radius: 0 0 calc(30 * var(--u)) calc(30 * var(--u)); box-shadow: 0 4px 16px #0000001a; will-change: transform; font-size: calc(13 * var(--u)); line-height: calc(16 * var(--u)); letter-spacing: -.08px; color: #65676b; white-space: nowrap; }
+.v-fb__bling { width: 100%; display: flex; align-items: center; gap: calc(6 * var(--u)); padding: calc(12 * var(--u)); }
+.v-fb__names { flex: 1; }
+.v-fb__reacts { position: relative; flex: none; width: calc(48 * var(--u)); height: calc(16 * var(--u)); }
+.v-fb__reacts img { position: absolute; top: 0; width: calc(16 * var(--u)); height: calc(16 * var(--u)); border: 1px solid #fff; border-radius: 50%; }
+.v-fb__reacts img:nth-child(1) { left: calc(31 * var(--u)); }
+.v-fb__reacts img:nth-child(2) { left: calc(15.5 * var(--u)); }
+.v-fb__reacts img:nth-child(3) { left: 0; }
+.v-fb__sep { width: calc(351 * var(--u)); height: .5px; background: #c9ccd1; }
+.v-fb__actions { width: calc(375 * var(--u)); display: flex; }
+.v-fb__actions span { flex: 1; height: calc(39 * var(--u)); display: flex; align-items: center; justify-content: center; gap: calc(6 * var(--u)); font-weight: 600; }
+.v-fb__actions img { width: calc(16 * var(--u)); height: calc(16 * var(--u)); }
+.v-fb__logo { z-index: 1; left: calc(30 * var(--u)); top: calc(38 * var(--u)); width: calc(53 * var(--u)); height: calc(53 * var(--u)); }
 
 .more { margin-top: clamp(72px, 8.28vw, 143px); }
 .bento {
@@ -258,7 +291,9 @@ main, .site-header, .site-footer { width: 100%; max-width: calc(var(--max) + 2 *
   .build__link { grid-template-columns: 1fr; }
   .build .card__visual { grid-column: auto; order: 1; }
   .build__text { display: contents; }
-  .build__text .card__caption { order: 2; }
+  .build__logo { order: 2; --u: 1px; }
+  .build__text .card__caption { order: 3; }
+  .build .card__visual { aspect-ratio: 502 / 339; }
   .card__caption { margin-top: 16px; }
   .lead__points { grid-template-columns: 1fr; gap: 24px; }
   .bento { grid-template-columns: 1fr 1fr; grid-template-rows: none; aspect-ratio: auto; }
@@ -276,7 +311,6 @@ main, .site-header, .site-footer { width: 100%; max-width: calc(var(--max) + 2 *
   .site-header__name { text-align: left; padding-left: 8px; }
   .site-header__nav { grid-column: 1 / -1; justify-self: start; justify-content: flex-start; gap: 24px; font-size: 15px; }
   .site-header__nav a { padding: 4px 0; }
-  .scope { grid-template-columns: 1fr 1fr; row-gap: 24px; }
   .bento__line { font-size: 13px; }
   /* phones: six equal squares in two columns */
   .bento__box--a, .bento__box--b3, .bento__box--c1, .bento__box--c2 { grid-column: auto !important; aspect-ratio: 1; }

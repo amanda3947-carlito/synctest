@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Amanda Smith, Design Leader</title>
-  <meta name="claude:search" content="A personal portfolio homepage for a product design leader. A big typographic hero on warm white, a row of scope numbers, three flagship case study cards whose artwork animates on hover, a grid of more work, a leadership section and a contact footer.">
+  <meta name="claude:search" content="A personal portfolio homepage for a product design leader. A big typographic hero on warm white, three flagship case study cards (Bumble, Facebook, Chase) whose artwork animates on hover, an AI app row, a grid of more work, a leadership section and a contact footer.">
   <meta name="description" content="I build exceptional teams and own complex products end to end. 20 years in design, 15 in product leadership. Currently leading Design at Bumble.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -38,14 +38,6 @@
     <!-- Figma 910:1504 proof line -->
     <section class="intro" id="about" aria-label="About">
       <p class="proof">20 years in Design, 15 in Product Leadership. Currently leading Design at Bumble across 5 orgs and 200+ engineers. Previously Design Leadership at Meta</p>
-
-      <!-- Scope numbers row: from the brief, not in the Figma frame yet. Sits in the existing gap above Selected work. -->
-      <ul class="scope" aria-label="Scope">
-        <li><span class="scope__num">[00]</span><span class="scope__label">[scope label]</span></li>
-        <li><span class="scope__num">[00]</span><span class="scope__label">[scope label]</span></li>
-        <li><span class="scope__num">[00]</span><span class="scope__label">[scope label]</span></li>
-        <li><span class="scope__num">[00]</span><span class="scope__label">[scope label]</span></li>
-      </ul>
     </section>
 
     <!-- Figma 912:1834 + 912:1680 selected work -->
@@ -101,15 +93,54 @@
             <div class="card__caption">
               <h3>Bumble</h3>
               <p>Owning a complex consumer app, end to end.</p>
-              <p class="card__meta">[Role] · [Scope] · [Year]</p>
-              <p class="card__lock"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path fill="currentColor" d="M3.5 5V3.75a2.5 2.5 0 0 1 5 0V5H9a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h.5Zm1 0h3V3.75a1.5 1.5 0 0 0-3 0V5Z"/></svg>Password protected</p>
             </div>
           </a>
         </li>
 
-        <!-- Card 2: Figma 912:1686 -->
+        <!-- Card 2: Figma 922:64152, zoomed in on the bottom of an ad. On hover the ad expands like the
+             prototype (996:71933 to 996:72023, 1s delay then 350ms): Shop now turns gold, products slide in. -->
         <li class="card">
-          <a class="card__link" href="#" data-case="chase"><!-- TODO: password-protected case study URL -->
+          <a class="card__link" href="facebook.html" data-case="facebook"><!-- TODO: put behind a password before going live -->
+            <div class="card__visual v-fb" aria-hidden="true" data-motion="fb">
+              <div class="v-fb__ad">
+                <div class="v-fb__media">
+                  <img class="v-fb__photo" src="assets/fb-card/fb-card-photo.webp" alt="" loading="lazy">
+                  <div class="v-fb__footer">
+                    <div class="v-fb__text"><span>onlyny.com</span><b>Up to 80% off Fall/Winter collection</b></div>
+                    <span class="v-fb__btn">Shop now</span>
+                  </div>
+                </div>
+              </div>
+              <div class="v-fb__products">
+                <img style="--x:9;--w:128" src="assets/fb-card/fb-product-1.webp" alt="" loading="lazy">
+                <img style="--x:145;--w:120" src="assets/fb-card/fb-product-2.webp" alt="" loading="lazy">
+                <img style="--x:273;--w:120" src="assets/fb-card/fb-product-3.webp" alt="" loading="lazy">
+              </div>
+              <div class="v-fb__ufi">
+                <div class="v-fb__bling">
+                  <span class="v-fb__reacts"><img src="assets/fb-card/fb-react-love.webp" alt=""><img src="assets/fb-card/fb-react-wow.webp" alt=""><img src="assets/fb-card/fb-react-like.webp" alt=""></span>
+                  <span class="v-fb__names">Eric Liang and 120 others</span>
+                  <span>23 Comments</span>
+                </div>
+                <span class="v-fb__sep"></span>
+                <div class="v-fb__actions">
+                  <span><img src="assets/fb-card/fb-i-like.png" alt="">Like</span>
+                  <span><img src="assets/fb-card/fb-i-comment.png" alt="">Comment</span>
+                  <span><img src="assets/fb-card/fb-i-share.png" alt="">Share</span>
+                </div>
+              </div>
+              <img class="v-fb__logo" src="assets/fb-card/fb-logo.webp" alt="">
+            </div>
+            <div class="card__caption">
+              <h3>Facebook</h3>
+              <p>Driving revenue and helping small businesses</p>
+            </div>
+          </a>
+        </li>
+
+        <!-- Card 3: Figma 922:64142 -->
+        <li class="card">
+          <a class="card__link" href="chase.html" data-case="chase"><!-- TODO: put behind a password before going live -->
             <div class="card__visual v-finn" aria-hidden="true" data-motion="finn">
               <!-- Rating swipe: faces start in a row; on hover the smile swipes up and the colour circle fills in behind it (Figma 912:13665 end state) -->
               <span class="v-finn__fill"></span>
@@ -122,63 +153,30 @@
             <div class="card__caption">
               <h3>Chase</h3>
               <p>Launching a standalone app inside corporate finance.</p>
-              <p class="card__meta">[Metric] · [Role] · [Scope] · [Year]</p>
-              <p class="card__lock"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path fill="currentColor" d="M3.5 5V3.75a2.5 2.5 0 0 1 5 0V5H9a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h.5Zm1 0h3V3.75a1.5 1.5 0 0 0-3 0V5Z"/></svg>Password protected</p>
-            </div>
-          </a>
-        </li>
-
-        <!-- Card 3: the third product study, still to come -->
-        <li class="card">
-          <a class="card__link" href="#" data-case="study-3"><!-- TODO: password-protected case study URL -->
-            <div class="card__visual v-empty" aria-hidden="true"><span>[Case study visual]</span></div>
-            <div class="card__caption">
-              <h3>[Case study]</h3>
-              <p>[One line on what you owned]</p>
-              <p class="card__meta">[Role] · [Scope] · [Year]</p>
-              <p class="card__lock"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path fill="currentColor" d="M3.5 5V3.75a2.5 2.5 0 0 1 5 0V5H9a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h.5Zm1 0h3V3.75a1.5 1.5 0 0 0-3 0V5Z"/></svg>Password protected</p>
             </div>
           </a>
         </li>
       </ul>
     </section>
 
-    <!-- aux gets its own band: the builds-with-AI story (Figma 912:1795 art) -->
-    <section class="build" id="ai" aria-labelledby="build-title">
+    <!-- aux (Figma 922:63960): logo and caption in the first column, sky across the other two (993:70597) -->
+    <section class="build" id="ai" aria-label="AI app development">
       <a class="card__link build__link" href="#" data-case="aux"><!-- TODO: password-protected case study URL -->
         <div class="build__text">
-          <h2 class="section-title" id="build-title">I build with AI, too</h2>
+          <!-- Figma 993:70605: the aux wordmark, cut from the same sprite as before -->
+          <div class="build__logo" aria-hidden="true">
+            <span class="v-aux__l" style="--l:0;--t:0;--w:54.301;--h:52.506;--iw:48.782;--ih:52.795;--sl:-40.04%;--st:-243.4%;--sw:519.48%"><i><img src="assets/aux-logo-sprite.webp" alt=""></i></span>
+            <span class="v-aux__l" style="--l:41.97;--t:.23;--w:47.654;--h:52.28;--iw:42.159;--ih:52.568;--sl:-249.6%;--st:-243.4%;--sw:598.5%"><i><img src="assets/aux-logo-sprite.webp" alt=""></i></span>
+            <span class="v-aux__l" style="--l:78.4;--t:.23;--w:46.603;--h:52.28;--iw:41.108;--ih:52.568;--sl:-464.02%;--st:-243.14%;--sw:613.81%"><i><img src="assets/aux-logo-sprite.webp" alt=""></i></span>
+          </div>
           <div class="card__caption">
-            <h3>aux</h3>
-            <p>Design craft, systems, and front-end engineering with AI</p>
-            <p class="build__line">[One line on what you built and what AI changed about how you work]</p>
-            <p class="card__meta">[Role] · [Scope] · [Year]</p>
-            <p class="card__lock"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path fill="currentColor" d="M3.5 5V3.75a2.5 2.5 0 0 1 5 0V5H9a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h.5Zm1 0h3V3.75a1.5 1.5 0 0 0-3 0V5Z"/></svg>Password protected</p>
+            <h3>AI app development</h3>
+            <p>Designing and building an iOS app that connects people through music and asks them to &ldquo;build together.&rdquo;</p>
           </div>
         </div>
-        <div class="card__visual v-aux" aria-hidden="true" data-motion="aux">
-          <img class="v-aux__clouds" src="assets/aux-clouds.svg" alt="">
-          <!-- Logo and tracklist scroll together (the logo is moved on its own so its multiply blend still reaches the sky); the fourth row, "Make it a mixtape", sits under the fold (Figma 912:1796 is 545 tall) -->
-          <div class="v-aux__logo">
-            <span class="v-aux__l" style="--l:29;--t:46;--w:54.301;--h:52.506;--iw:48.782;--ih:52.795;--sl:-40.04%;--st:-243.4%;--sw:519.48%"><i><img src="assets/aux-logo-sprite.webp" alt=""></i></span>
-            <span class="v-aux__l" style="--l:70.97;--t:46.23;--w:47.654;--h:52.28;--iw:42.159;--ih:52.568;--sl:-249.6%;--st:-243.4%;--sw:598.5%"><i><img src="assets/aux-logo-sprite.webp" alt=""></i></span>
-            <span class="v-aux__l" style="--l:107.4;--t:46.23;--w:46.603;--h:52.28;--iw:41.108;--ih:52.568;--sl:-464.02%;--st:-243.14%;--sw:613.81%"><i><img src="assets/aux-logo-sprite.webp" alt=""></i></span>
-          </div>
-          <ul class="v-aux__tracks">
-            <li><img class="v-aux__art" src="assets/aux-track-1.webp" alt=""><span class="v-aux__text"><span>Summer Walker</span><b>Body</b></span><span class="v-aux__btn"><img src="assets/icon-play.svg" width="16" height="16" alt=""></span></li>
-            <li><img class="v-aux__art" src="assets/aux-track-2.webp" alt=""><span class="v-aux__text"><span>Isiaah Falls</span><b>Butterflies</b></span><span class="v-aux__btn"><img src="assets/icon-play.svg" width="16" height="16" alt=""></span></li>
-            <li><img class="v-aux__art" src="assets/aux-track-3.webp" alt=""><span class="v-aux__text"><span>Sinead Harnett</span><b>If you just let me</b></span><span class="v-aux__btn"><img src="assets/icon-play.svg" width="16" height="16" alt=""></span></li>
-            <li class="v-aux__make"><span class="v-aux__art v-aux__art--empty"></span><span class="v-aux__text"><b>Make it a mixtape</b></span><span class="v-aux__btn v-aux__btn--plain"><img src="assets/icon-plus-circle.svg" width="24" height="24" alt=""></span></li>
-          </ul>
-          <!-- From the aux app's "Make it a mixtape" search (sync/): the list dims and the field zooms up out of the row to fill the card -->
-          <span class="v-aux__slot"></span>
-          <span class="v-aux__dim"></span>
-          <div class="v-aux__field">
-            <img src="assets/aux-search.svg" width="20" height="20" alt="">
-            <span class="v-aux__query"><span class="v-aux__placeholder">Search for a track to make it a mixtape</span><span class="v-aux__typed"><i>S</i><i>u</i><i>m</i><i>m</i><i>e</i><i>r</i><i>&nbsp;</i><i>W</i><i>a</i><i>l</i><i>k</i><i>e</i><i>r</i></span><span class="v-aux__caret"></span></span>
-          </div>
-          <!-- The picked track: shows under the field, then drops into the list -->
-          <div class="v-aux__pill"><span class="v-aux__badge">Your add</span><img class="v-aux__art" src="assets/aux-track-1.webp" alt=""><span class="v-aux__text"><span>Summer Walker ft. Bryson Tiller</span><b>Playing Games</b></span><span class="v-aux__btn"><img src="assets/icon-play.svg" width="16" height="16" alt=""></span></div>
+        <div class="card__visual v-sky" aria-hidden="true">
+          <img class="v-sky__clouds" style="--x:-63.8;--y:-41.8" src="assets/aux-clouds.svg" alt="">
+          <img class="v-sky__clouds" style="--x:473.2;--y:-12.8" src="assets/aux-clouds.svg" alt="">
         </div>
       </a>
     </section>

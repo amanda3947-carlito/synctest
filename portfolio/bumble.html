@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="case.css">
 </head>
-<body class="page-band">
+<body>
   <a class="skip" href="#main">Skip to content</a>
 
   <!-- Same header as the homepage; links go back to its sections -->
@@ -31,136 +31,19 @@
     </nav>
   </header>
 
-  <!-- Bumble case study, from Figma "a.future" / bumble (922:65706). -->
-  <div class="case-hero" aria-hidden="true">
-    <img src="assets/bumble/bb-hero.webp" width="1727" height="975" alt="">
-  </div>
-
-  <main id="main" class="case">
-    <header class="case__intro">
+  <!-- Locked: the case below is encrypted (tools/lock_page.py). Enter the password to read it. -->
+  <main id="main" class="case lock" data-lock>
+    <form class="lock__form">
       <p class="case__name">Bumble</p>
-      <h1 class="case__title">Owning a complex consumer app end to end</h1>
-      <dl class="case__facts case__facts--2">
-        <div><dt>Role</dt><dd>Head of Design</dd></div>
-        <div><dt>Year</dt><dd>2025–2026</dd></div>
-      </dl>
-    </header>
-
-    <section class="case__sec" aria-labelledby="s-bet">
-      <h2 class="case__h" id="s-bet">The bet</h2>
-      <div class="case__body">
-        <p class="case__lede">Anchor on the full user journey, not siloed surfaces and features</p>
-        <p>With a North Star of members with dates, the org worked to improve ‘good chat’ rates but missed opportunities across the full experience to drive real-life outcomes.</p>
+      <h1 class="case__title">This one&rsquo;s password protected</h1>
+      <p class="lock__lede">Pop in the password from my note to take a look.</p>
+      <div class="lock__row">
+        <label class="visually-hidden" for="lock-pw">Password</label>
+        <input id="lock-pw" class="lock__input" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" placeholder="Password" required>
+        <button class="lock__btn" type="submit">Unlock</button>
       </div>
-      <figure class="case__fig journey">
-        <ol class="journey__steps">
-          <li class="journey__step"><span class="journey__pill">Join</span><span class="journey__label">Registration &amp; Onboarding</span></li>
-          <li class="journey__step"><span class="journey__pill">Discover</span><span class="journey__label">People &amp; Profile Quality</span></li>
-          <li class="journey__step"><span class="journey__pill">Connect</span><span class="journey__label">Likes</span></li>
-          <li class="journey__step journey__step--chat"><span class="journey__pill">Chat</span><span class="journey__label">Chats &amp; Plans</span>
-            <img class="journey__loop journey__loop--top" src="assets/bumble/bb-loop-arrow.svg" width="70" height="204.546" alt="">
-            <img class="journey__loop journey__loop--bottom" src="assets/bumble/bb-loop-arrow.svg" width="70" height="204.546" alt="">
-          </li>
-          <li class="journey__step journey__step--meet"><span class="journey__pill">Meet</span><span class="journey__label">*Close the loop</span></li>
-        </ol>
-        <figcaption class="visually-hidden">The member journey: join, discover, connect, chat and meet, with meeting looping back into chat to close the loop.</figcaption>
-      </figure>
-    </section>
-
-    <section class="case__sec" aria-labelledby="s-scope">
-      <h2 class="case__h" id="s-scope">The scope</h2>
-      <div class="case__body">
-        <ul class="scope case__nums">
-          <li><span class="scope__num">5</span><span class="scope__label">Orgs</span></li>
-          <li><span class="scope__num">200+</span><span class="scope__label">Engineers</span></li>
-          <li><span class="scope__num">8</span><span class="scope__label">Designers</span></li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="case__sec" aria-labelledby="s-setup">
-      <h2 class="case__h" id="s-setup">The set-up</h2>
-      <div class="case__body">
-        <p class="case__lede">Created small, stable teams with clear charters that own outcomes together. Developed clear strategies &amp; up front alignment to drive faster experimentation</p>
-        <p>Supported a back-end rewrite and cloud migration while updating the design system and driving adoption, laying the groundwork for speed at scale.</p>
-        <p>Design led vision that pivoted the org toward the full user journey. The proposal started with interaction model changes away from swiping that solved downstream user pain points.</p>
-      </div>
-    </section>
-
-    <section class="case__sec" aria-labelledby="s-work">
-      <h2 class="case__h" id="s-work">The work</h2>
-      <ul class="case__moments case__shots">
-        <li><figure class="case__fig">
-          <div class="case__shot case__shot--stack">
-            <img src="assets/bumble/bb-voice.webp" width="410" height="189" loading="lazy" alt="Voice prompt card: My dealbreakers, with a 30 second voice recording.">
-            <img src="assets/bumble/bb-lately.webp" width="410" height="469" loading="lazy" alt="Lately prompt card listing what someone is streaming, watching and reading.">
-          </div>
-          <figcaption><b>Updated Prompts</b> focused on voice-first and freshness to inspire meaningful first messages and chats</figcaption>
-        </figure></li>
-        <li><figure class="case__fig">
-          <div class="case__shot"><img src="assets/bumble/bb-move.webp" width="426" height="682" loading="lazy" alt="Make a Move sheet: liking a single profile photo and typing a message to go with it."></div>
-          <figcaption><b>Intentional likes</b> that remove the swipe and allow for component level liking, driving more intentionality and better conversation starters</figcaption>
-        </figure></li>
-        <li><figure class="case__fig">
-          <div class="case__shot"><img src="assets/bumble/bb-liked.webp" width="414" height="587" loading="lazy" alt="Liked you card: Priya liked your photo and left a voice note, with a field to respond."></div>
-          <figcaption><b>Contextual likes</b> that create intentional friction by removing top level voting, but reward with more context</figcaption>
-        </figure></li>
-      </ul>
-      <div class="case__body case__body--sub">
-        <h3 class="case__lede">Visual Design Evolution</h3>
-        <figure class="evo" data-evo>
-          <p class="evo__hint">Drag the handle to compare. Scroll inside the phone to see the whole profile.</p>
-          <div class="evo__labels" aria-hidden="true"><span>Before</span><span>After</span></div>
-          <div class="evo__phone" tabindex="0" aria-label="Old and new profile, one over the other. Scroll to move through the profile.">
-            <div class="evo__screen">
-              <div class="evo__layer evo__layer--before" data-w="390" data-h="4261">
-                <div class="evo__track">
-                  <img src="assets/bumble/bb-profile-before.webp" width="390" height="4261" alt="Old profile, top to bottom: photo with name, voice bio, essentials, basics, photo, interests, photo prompt, photo, looking for, photo, looking for, Spotify artists, skip, SuperSwipe and like buttons, block and report.">
-                </div>
-                <span class="evo__chrome" style="--x:0;--y:0;--cw:390;--ch:75"></span>
-                <span class="evo__chrome evo__chrome--round" style="--x:306;--y:4088;--cw:64;--ch:64;--b:109"></span>
-                <span class="evo__chrome evo__chrome--round" style="--x:30;--y:4176;--cw:332;--ch:62;--b:23"></span>
-              </div>
-              <div class="evo__layer evo__layer--after" data-w="402" data-h="2326">
-                <div class="evo__track">
-                  <img src="assets/bumble/bb-profile-after.webp" width="402" height="2326" alt="New profile, top to bottom: swipeable photos, name, opening move, essentials, a voice prompt, interests, a photo prompt and Spotify artists, with a floating nav bar.">
-                </div>
-                <span class="evo__chrome" style="--x:0;--y:0;--cw:402;--ch:78"></span>
-                <span class="evo__chrome evo__chrome--round" style="--x:97;--y:2238;--cw:216;--ch:62;--b:26"></span>
-              </div>
-              <div class="evo__handle" role="slider" tabindex="0" aria-label="Reveal the new design" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span></span></div>
-            </div>
-            <div class="evo__spacer"></div>
-          </div>
-          <figcaption>The new profile is about half the scroll, prioritizing a gallery at the top, and creating more moments that drive a chat.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="case__sec" aria-labelledby="s-changed">
-      <h2 class="case__h" id="s-changed">What changed</h2>
-      <div class="case__body">
-        <p class="case__lede">2026 was largely a year of incremental change in support of a sweeping tech migration. In that, the team was able to:</p>
-        <ul class="case__stats">
-          <li><span class="scope__num">0–94%</span><span>Design system adoption making the platform ready for redesign</span></li>
-          <li><span class="scope__num">+5</span><span>Members to the Design team. The team started the year with just 1 IC and was able to continue to build a solid reputation despite resourcing constraints</span></li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="case__sec" aria-labelledby="s-reflect">
-      <h2 class="case__h" id="s-reflect">Reflections</h2>
-      <div class="case__body">
-        <p class="case__lede">Pushing for design change and organization alignment in an engineering focused year is a real challenge.</p>
-        <p>Despite headwinds on the full app re-write and migration I was able to grow the Design organization and establish our function as a key strategic partner while also creating stability amidst a company sale.</p>
-        <p>Additionally, the team was able to adopt new AI processes while maintaining our craft and always advocating for the power and importance of the human touch when building for human connection.</p>
-      </div>
-    </section>
-
-    <nav class="case__pager" aria-label="Case studies">
-      <a href="index.html#work">← Back to work</a>
-      <a href="facebook.html">Facebook →</a>
-    </nav>
+      <p class="lock__msg" role="status" aria-live="polite"></p>
+    </form>
   </main>
 
   <footer class="site-footer" id="contact">
@@ -170,16 +53,53 @@
       <li><a href="#">LinkedIn</a><!-- TODO: LinkedIn URL --></li>
     </ul>
   </footer>
-  <script src="evo.js" defer></script>
+
   <script>
-    {
-      const header = document.querySelector('.site-header'), hero = document.querySelector('.case-hero');
-      const size = () => document.documentElement.style.setProperty('--hh', header.offsetHeight + 'px');
-      const tint = () => header.classList.toggle('is-solid', hero.getBoundingClientRect().bottom <= header.offsetHeight);
-      size(); tint();
-      addEventListener('resize', () => { size(); tint(); });
-      addEventListener('scroll', tint, { passive: true });
-    }
+    (() => {
+      const DATA = { salt: 'BWUSAY+TKYv3MMdkD6/9hA==', iv: '1YzznJZSf+whPst7', ct: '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', iter: 250000 };
+      const KEY = 'unlock:bumble';
+      const from64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+      const norm = (s) => s.replace(/\s+/g, '').toLowerCase();
+      const gate = document.querySelector('[data-lock]');
+      const form = gate.querySelector('form'), input = gate.querySelector('input'), msg = gate.querySelector('.lock__msg'), btn = gate.querySelector('button');
+
+      async function open(pw) {
+        const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(norm(pw)), 'PBKDF2', false, ['deriveKey']);
+        const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: from64(DATA.salt), iterations: DATA.iter, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+        const html = new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: from64(DATA.iv) }, key, from64(DATA.ct)));
+        try { sessionStorage.setItem(KEY, norm(pw)); } catch (e) {}
+        document.body.className = 'page-band';
+        gate.outerHTML = html;
+        after();
+        document.querySelector('.case__title')?.setAttribute('tabindex', '-1');
+        if (!restoring) document.querySelector('.case__title')?.focus({ preventScroll: true });
+      }
+
+      function after() {
+        { const s = document.createElement('script'); s.src = 'evo.js'; document.body.append(s); }
+        {
+              const header = document.querySelector('.site-header'), hero = document.querySelector('.case-hero');
+              const size = () => document.documentElement.style.setProperty('--hh', header.offsetHeight + 'px');
+              const tint = () => header.classList.toggle('is-solid', hero.getBoundingClientRect().bottom <= header.offsetHeight);
+              size(); tint();
+              addEventListener('resize', () => { size(); tint(); });
+              addEventListener('scroll', tint, { passive: true });
+            }
+      }
+
+      let restoring = false;
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        btn.disabled = true; msg.textContent = '';
+        try { await open(input.value); }
+        catch (err) { msg.textContent = 'Not quite, try again.'; input.select(); }
+        finally { btn.disabled = false; }
+      });
+      // Already unlocked in this tab: open straight away
+      let saved = null;
+      try { saved = sessionStorage.getItem(KEY); } catch (e) {}
+      if (saved) { restoring = true; open(saved).catch(() => { restoring = false; }); }
+    })();
   </script>
 </body>
 </html>

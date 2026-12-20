@@ -37,8 +37,6 @@
   </div>
 
   <main id="main" class="case">
-    <a class="case__back" href="index.html#work">← Work</a>
-
     <header class="case__intro">
       <p class="case__name">Bumble</p>
       <h1 class="case__title">Owning a complex consumer app end to end</h1>
@@ -59,11 +57,12 @@
           <li class="journey__step"><span class="journey__pill">Join</span><span class="journey__label">Registration &amp; Onboarding</span></li>
           <li class="journey__step"><span class="journey__pill">Discover</span><span class="journey__label">People &amp; Profile Quality</span></li>
           <li class="journey__step"><span class="journey__pill">Connect</span><span class="journey__label">Likes</span></li>
-          <li class="journey__step"><span class="journey__pill">Chat</span><span class="journey__label">Chats &amp; Plans</span></li>
+          <li class="journey__step journey__step--chat"><span class="journey__pill">Chat</span><span class="journey__label">Chats &amp; Plans</span>
+            <img class="journey__loop journey__loop--top" src="assets/bumble/bb-loop-arrow.svg" width="70" height="204.546" alt="">
+            <img class="journey__loop journey__loop--bottom" src="assets/bumble/bb-loop-arrow.svg" width="70" height="204.546" alt="">
+          </li>
           <li class="journey__step journey__step--meet"><span class="journey__pill">Meet</span><span class="journey__label">*Close the loop</span></li>
         </ol>
-        <img class="journey__loop journey__loop--top" src="assets/bumble/bb-loop-arrow.svg" width="70" height="204.546" alt="">
-        <img class="journey__loop journey__loop--bottom" src="assets/bumble/bb-loop-arrow.svg" width="70" height="204.546" alt="">
         <figcaption class="visually-hidden">The member journey: join, discover, connect, chat and meet, with meeting looping back into chat to close the loop.</figcaption>
       </figure>
     </section>
@@ -157,6 +156,11 @@
         <p>Additionally, the team was able to adopt new AI processes while maintaining our craft and always advocating for the power and importance of the human touch when building for human connection.</p>
       </div>
     </section>
+
+    <nav class="case__pager" aria-label="Case studies">
+      <a href="index.html#work">← Back to work</a>
+      <a href="facebook.html">Facebook →</a>
+    </nav>
   </main>
 
   <footer class="site-footer" id="contact">

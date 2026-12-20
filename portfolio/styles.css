@@ -265,6 +265,11 @@ main, .site-header, .site-footer { width: 100%; max-width: calc(var(--max) + 2 *
   .bento__box { grid-column: auto !important; grid-row: auto !important; aspect-ratio: 1; padding: 16px; border-radius: 24px; }
   .bento__box--a, .bento__box--b3, .bento__box--c1, .bento__box--c2 { grid-column: 1 / -1 !important; aspect-ratio: 643 / 330; }
 }
+/* Tablets: the centred name ran into the nav, so it moves left beside the mark */
+@media (max-width: 900px) and (min-width: 641px) {
+  .site-header { grid-template-columns: auto 1fr auto; align-items: center; }
+  .site-header__name { text-align: left; padding-left: 12px; }
+}
 @media (max-width: 640px) {
   .site-header { grid-template-columns: auto 1fr; row-gap: 12px; align-items: center; }
   .site-header__mark { padding-left: 0; }

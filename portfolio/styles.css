@@ -95,7 +95,7 @@ main, .site-header, .site-footer { width: 100%; max-width: calc(var(--max) + 2 *
 .card__caption { margin-top: 25px; font-size: 16px; line-height: 1.2; color: var(--ink-2); }
 .card__caption h3 { font-size: 16px; font-weight: 700; line-height: 1.2; }
 .card__meta { margin-top: 8px; color: var(--muted); }
-.card__lock { display: flex; align-items: center; gap: 6px; margin-top: 4px; font-size: 13px; color: var(--muted); }
+.card__lock { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 13px; color: var(--muted); }
 
 /* Card art: every card is a 502 x 339 Figma stage. --u is one Figma px at the
    card's rendered width, so the art scales without a transform. */

@@ -203,3 +203,25 @@
 .evo__handle:focus-visible { outline: none; }
 .evo__handle:focus-visible span { outline: 2px solid var(--ink); outline-offset: 2px; }
 .evo figcaption { margin-top: 20px; max-width: 440px; text-wrap: balance; text-align: center; font-size: 15px; color: var(--ink-2); }
+
+/* Ticker: rows of concepts loop past at slightly different speeds */
+.ticker { grid-column: 1 / -1; position: relative; width: 100vw; margin: 16px 0 0 calc(50% - 50vw); padding: clamp(35px, 3.94vw, 68px) 0 clamp(64px, 3.94vw, 68px); background: #f1f1f1; overflow: hidden; }
+.ticker__row { overflow: hidden; }
+.ticker__track { display: flex; width: max-content; animation: ticker var(--dur) linear infinite; will-change: transform; }
+.ticker__track img { display: block; width: auto; max-width: none; flex: none; }
+.ticker__row--ads { --dur: 70s; }
+.ticker__row--ads img { height: clamp(400px, 44.73vw, 773px); }
+.ticker__row--footers { --dur: 55s; }
+.ticker__row--footers img { height: clamp(125px, 14vw, 242px); }
+.ticker.is-paused .ticker__track { animation-play-state: paused; }
+@keyframes ticker { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .ticker__track { animation: none; } }
+.ticker__toggle {
+  position: absolute; right: var(--margin); bottom: 12px; width: 44px; height: 44px; border: 0; border-radius: 50%;
+  background: #fff; box-shadow: 0 1px 6px #0000001f; cursor: pointer; display: grid; place-items: center;
+}
+.ticker__toggle span { width: 12px; height: 14px; border-inline: 4px solid var(--ink); }
+.ticker.is-paused .ticker__toggle span { width: 0; height: 0; border: 0; border-left: 12px solid var(--ink); border-block: 8px solid transparent; margin-left: 3px; }
+.ticker__toggle:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .ticker__toggle { display: none; } }
+.page-band { overflow-x: clip; }

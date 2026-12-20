@@ -123,8 +123,8 @@
   /* ---------- Facebook: the ad expands ---------- */
   /* Figma prototype 996:71933 to 996:72023: after 1s, 350ms linear. The UFI slides
      down 145 and uncovers the product row behind it, in step; Shop now turns gold.
-     The camera follows: the whole shot rises 145 with a soft ease so the bottom
-     of the unit lands back where it started. */
+     The camera follows: the shot rises 100 and pulls back to .94 (about the card's
+     centre) so the gold button and the bottom of the unit both stay in frame. */
   const FB_DELAY = 1000, FB_MS = 350;
   function playFb(card) {
     const u = card.clientWidth / 500;   // this stage is 500 wide in Figma
@@ -133,7 +133,7 @@
     return [
       track(q('.v-fb__ufi'), T, [[FB_DELAY, { transform: 'translateY(0px)' }], [T, { transform: `translateY(${145 * u}px)` }]]),
       track(q('.v-fb__products'), T, [[FB_DELAY, { clipPath: 'inset(0px 0px 100% 0px)' }], [T, { clipPath: 'inset(0px 0px 0% 0px)' }]]),
-      track(q('.v-fb__shot'), T, [[FB_DELAY, { transform: 'translateY(0px)' }, EASE_SCROLL], [T, { transform: `translateY(${-145 * u}px)` }]]),
+      track(q('.v-fb__shot'), T, [[FB_DELAY, { transform: 'translateY(0px) scale(1)' }, EASE_SCROLL], [T, { transform: `translateY(${-100 * u}px) scale(.94)` }]]),
       track(q('.v-fb__btn'), T, [[FB_DELAY, { backgroundColor: '#ffffff', color: '#050505' }], [T, { backgroundColor: '#b39f5f', color: '#f3f3f3' }]]),
     ];
   }

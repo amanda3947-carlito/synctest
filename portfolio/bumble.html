@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Bumble case study, Amanda Smith</title>
-  <meta name="claude:search" content="A case study page scaffold for a design leader portfolio: owning the Bumble member journey end to end. Big typographic title, a role and scope row, seven sections from the bet to what comes next, with grey boxes standing in for visuals.">
+  <meta name="claude:search" content="A case study page for a design leader portfolio: owning the Bumble member journey end to end. Yellow band of app screens, the bet, the join to meet journey, scope numbers, the team set-up, feature work in testing, a before and after of the visual design, results and reflections.">
   <meta name="robots" content="noindex">
   <meta name="description" content="Bumble: owning a complex consumer app, end to end.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="case.css">
 </head>
-<body>
+<body class="page-bumble">
   <a class="skip" href="#main">Skip to content</a>
 
   <!-- Same header as the homepage; links go back to its sections -->
@@ -31,99 +31,113 @@
     </nav>
   </header>
 
-  <!-- Bumble case study scaffold. Section order is the outline we agreed;
-       brackets are for Amanda to fill, grey boxes are visuals to come. -->
+  <!-- Bumble case study, from Figma "a.future" / bumble (922:65706). -->
+  <div class="case-hero" aria-hidden="true">
+    <img src="assets/bumble/bb-hero.webp" width="1727" height="975" alt="">
+  </div>
+
   <main id="main" class="case">
     <a class="case__back" href="index.html#work">← Work</a>
 
     <header class="case__intro">
       <p class="case__name">Bumble</p>
-      <h1 class="case__title">Owning a complex consumer app, end to end.</h1>
-      <dl class="case__facts">
-        <div><dt>Role</dt><dd>[Role]</dd></div>
-        <div><dt>Scope</dt><dd>[Scope]</dd></div>
-        <div><dt>Team</dt><dd>[Team]</dd></div>
-        <div><dt>Year</dt><dd>[Year]</dd></div>
+      <h1 class="case__title">Owning a complex consumer app end to end</h1>
+      <dl class="case__facts case__facts--2">
+        <div><dt>Role</dt><dd>Head of Design</dd></div>
+        <div><dt>Year</dt><dd>2025–2026</dd></div>
       </dl>
-      <p class="card__lock case__lock"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path fill="currentColor" d="M3.5 5V3.75a2.5 2.5 0 0 1 5 0V5H9a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h.5Zm1 0h3V3.75a1.5 1.5 0 0 0-3 0V5Z"/></svg>Password protected</p>
     </header>
-
-    <figure class="case__fig case__fig--hero"><div class="case__box">[Hero visual]</div></figure>
 
     <section class="case__sec" aria-labelledby="s-bet">
       <h2 class="case__h" id="s-bet">The bet</h2>
       <div class="case__body">
-        <p class="case__lede">Owning the whole member journey, not one feature.</p>
-        <p>[What was broken or fragmented when you came in]</p>
+        <p class="case__lede">Anchor on the full user journey, not siloed surfaces and features</p>
+        <p>With a North Star of members with dates, the org worked to improve ‘good chat’ rates but missed opportunities across the full experience to drive real-life outcomes.</p>
       </div>
+      <figure class="case__fig journey">
+        <ol class="journey__steps">
+          <li class="journey__step"><span class="journey__pill">Join</span><span class="journey__label">Registration &amp; Onboarding</span></li>
+          <li class="journey__step"><span class="journey__pill">Discover</span><span class="journey__label">People &amp; Profile Quality</span></li>
+          <li class="journey__step"><span class="journey__pill">Connect</span><span class="journey__label">Likes</span></li>
+          <li class="journey__step"><span class="journey__pill">Chat</span><span class="journey__label">Chats &amp; Plans</span></li>
+          <li class="journey__step journey__step--meet"><span class="journey__pill">Meet</span><span class="journey__label">*Close the loop</span></li>
+        </ol>
+        <img class="journey__loop journey__loop--top" src="assets/bumble/bb-loop-arrow.svg" width="70" height="204.546" alt="">
+        <img class="journey__loop journey__loop--bottom" src="assets/bumble/bb-loop-arrow.svg" width="70" height="204.546" alt="">
+        <figcaption class="visually-hidden">The member journey: join, discover, connect, chat and meet, with meeting looping back into chat to close the loop.</figcaption>
+      </figure>
     </section>
 
     <section class="case__sec" aria-labelledby="s-scope">
       <h2 class="case__h" id="s-scope">The scope</h2>
       <div class="case__body">
         <ul class="scope case__nums">
-          <li><span class="scope__num">5</span><span class="scope__label">orgs</span></li>
-          <li><span class="scope__num">200+</span><span class="scope__label">engineers</span></li>
-          <li><span class="scope__num">[00]</span><span class="scope__label">[members / markets]</span></li>
-          <li><span class="scope__num">[00]</span><span class="scope__label">[team size you lead]</span></li>
+          <li><span class="scope__num">5</span><span class="scope__label">Orgs</span></li>
+          <li><span class="scope__num">200+</span><span class="scope__label">Engineers</span></li>
+          <li><span class="scope__num">8</span><span class="scope__label">Designers</span></li>
         </ul>
       </div>
     </section>
 
     <section class="case__sec" aria-labelledby="s-setup">
-      <h2 class="case__h" id="s-setup">How I set it up</h2>
+      <h2 class="case__h" id="s-setup">The set-up</h2>
       <div class="case__body">
-        <p>[How you shaped the teams, the charters and who owned what across the journey]</p>
-        <ul class="case__list">
-          <li>[A move that changed how the org worked]</li>
-          <li>[Another move that changed how the org worked]</li>
-        </ul>
+        <p class="case__lede">Created small, stable teams with clear charters that own outcomes together. Developed clear strategies &amp; up front alignment to drive faster experimentation</p>
+        <p>Supported a back-end rewrite and cloud migration while updating the design system and driving adoption, laying the groundwork for speed at scale.</p>
+        <p>Design led vision that pivoted the org toward the full user journey. The proposal started with interaction model changes away from swiping that solved downstream user pain points.</p>
       </div>
-      <figure class="case__fig"><div class="case__box">[Org or journey map]</div></figure>
     </section>
 
     <section class="case__sec" aria-labelledby="s-work">
       <h2 class="case__h" id="s-work">The work</h2>
       <div class="case__body">
-        <p>[One line framing the moments below]</p>
+        <p class="case__lede">Key feature updates in testing</p>
       </div>
-      <ul class="case__moments">
-        <li><figure class="case__fig"><div class="case__box">[Visual: voice prompts]</div><figcaption>[Moment] · [What you decided] · [Why]</figcaption></figure></li>
-        <li><figure class="case__fig"><div class="case__box">[Visual: Make your Move]</div><figcaption>[Moment] · [What you decided] · [Why]</figcaption></figure></li>
-        <li><figure class="case__fig"><div class="case__box">[Visual]</div><figcaption>[Moment] · [What you decided] · [Why]</figcaption></figure></li>
+      <ul class="case__moments case__shots">
+        <li><figure class="case__fig">
+          <div class="case__shot case__shot--stack">
+            <img src="assets/bumble/bb-voice.webp" width="410" height="189" loading="lazy" alt="Voice prompt card: My dealbreakers, with a 30 second voice recording.">
+            <img src="assets/bumble/bb-lately.webp" width="410" height="469" loading="lazy" alt="Lately prompt card listing what someone is streaming, watching and reading.">
+          </div>
+          <figcaption><b>Updated Prompts</b> focused on voice-first and freshness to inspire meaningful first messages and chats</figcaption>
+        </figure></li>
+        <li><figure class="case__fig">
+          <div class="case__shot"><img src="assets/bumble/bb-move.webp" width="426" height="682" loading="lazy" alt="Make a Move sheet: liking a single profile photo and typing a message to go with it."></div>
+          <figcaption><b>Intentional likes</b> that remove the swipe and allow for component level liking, driving more intentionality and better conversation starters</figcaption>
+        </figure></li>
+        <li><figure class="case__fig">
+          <div class="case__shot"><img src="assets/bumble/bb-liked.webp" width="414" height="587" loading="lazy" alt="Liked you card: Priya liked your photo and left a voice note, with a field to respond."></div>
+          <figcaption><b>Contextual likes</b> that create intentional friction by removing top level voting, but reward with more context</figcaption>
+        </figure></li>
       </ul>
-    </section>
-
-    <section class="case__sec" aria-labelledby="s-call">
-      <h2 class="case__h" id="s-call">The hard call</h2>
-      <div class="case__body">
-        <p class="case__quote">[The decision where you pushed back or changed direction, in one line]</p>
-        <p>[What was at stake, what you did, how it played out]</p>
+      <div class="case__body case__body--sub">
+        <h3 class="case__lede">Visual Design Evolution</h3>
+        <ul class="case__compare">
+          <li><figure class="case__fig"><div class="case__shot"><img src="assets/bumble/bb-before.webp" width="414" height="864" loading="lazy" alt="Before: the People screen, a profile card with a bio voice note and a star button."></div><figcaption>Before</figcaption></figure></li>
+          <li><figure class="case__fig"><div class="case__shot"><img src="assets/bumble/bb-after.webp" width="426" height="861" loading="lazy" alt="After: a full-height profile photo with name, opening move and a simpler floating action bar."></div><figcaption>After</figcaption></figure></li>
+        </ul>
       </div>
     </section>
 
     <section class="case__sec" aria-labelledby="s-changed">
       <h2 class="case__h" id="s-changed">What changed</h2>
       <div class="case__body">
-        <ul class="scope case__nums">
-          <li><span class="scope__num">[00]</span><span class="scope__label">[Metric]</span></li>
-          <li><span class="scope__num">[00]</span><span class="scope__label">[Metric]</span></li>
-          <li><span class="scope__num">[00]</span><span class="scope__label">[Metric]</span></li>
+        <p class="case__lede">2026 was largely a year of incremental change in support of a sweeping tech migration. In that, the team was able to:</p>
+        <ul class="case__stats">
+          <li><span class="scope__num">0–94%</span><span>Design system adoption making the platform ready for redesign</span></li>
+          <li><span class="scope__num">+5</span><span>Members to the Design team. The team started the year with just 1 IC and was able to continue to build a solid reputation despite resourcing constraints</span></li>
         </ul>
-        <p>[One line on the team or the craft bar]</p>
       </div>
     </section>
 
-    <section class="case__sec" aria-labelledby="s-next">
-      <h2 class="case__h" id="s-next">What I’d do next</h2>
+    <section class="case__sec" aria-labelledby="s-reflect">
+      <h2 class="case__h" id="s-reflect">Reflections</h2>
       <div class="case__body">
-        <p>[A short, honest close]</p>
+        <p class="case__lede">Pushing for design change and organization alignment in an engineering focused year is a real challenge.</p>
+        <p>Despite headwinds on the full app re-write and migration I was able to grow the Design organization and establish our function as a key strategic partner while also creating stability amidst a company sale.</p>
+        <p>Additionally, the team was able to adopt new AI processes while maintaining our craft and always advocating for the power and importance of the human touch when building for human connection.</p>
       </div>
     </section>
-
-    <nav class="case__more" aria-label="More case studies">
-      <a href="index.html#work"><span>Next case study</span><b>Chase →</b></a><!-- TODO: Chase case study URL -->
-    </nav>
   </main>
 
   <footer class="site-footer" id="contact">
@@ -133,5 +147,15 @@
       <li><a href="#">LinkedIn</a><!-- TODO: LinkedIn URL --></li>
     </ul>
   </footer>
+  <script>
+    {
+      const header = document.querySelector('.site-header'), hero = document.querySelector('.case-hero');
+      const size = () => document.documentElement.style.setProperty('--hh', header.offsetHeight + 'px');
+      const tint = () => header.classList.toggle('is-solid', hero.getBoundingClientRect().bottom <= header.offsetHeight);
+      size(); tint();
+      addEventListener('resize', () => { size(); tint(); });
+      addEventListener('scroll', tint, { passive: true });
+    }
+  </script>
 </body>
 </html>

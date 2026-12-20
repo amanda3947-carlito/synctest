@@ -122,7 +122,9 @@
 
   /* ---------- Facebook: the ad expands ---------- */
   /* Figma prototype 996:71933 to 996:72023: after 1s, 350ms linear. The UFI slides
-     down 145 and uncovers the product row behind it, in step; Shop now turns gold. */
+     down 145 and uncovers the product row behind it, in step; Shop now turns gold.
+     The camera follows: the whole shot rises 145 with a soft ease so the bottom
+     of the unit lands back where it started. */
   const FB_DELAY = 1000, FB_MS = 350;
   function playFb(card) {
     const u = card.clientWidth / 500;   // this stage is 500 wide in Figma
@@ -131,6 +133,7 @@
     return [
       track(q('.v-fb__ufi'), T, [[FB_DELAY, { transform: 'translateY(0px)' }], [T, { transform: `translateY(${145 * u}px)` }]]),
       track(q('.v-fb__products'), T, [[FB_DELAY, { clipPath: 'inset(0px 0px 100% 0px)' }], [T, { clipPath: 'inset(0px 0px 0% 0px)' }]]),
+      track(q('.v-fb__shot'), T, [[FB_DELAY, { transform: 'translateY(0px)' }, EASE_SCROLL], [T, { transform: `translateY(${-145 * u}px)` }]]),
       track(q('.v-fb__btn'), T, [[FB_DELAY, { backgroundColor: '#ffffff', color: '#050505' }], [T, { backgroundColor: '#b39f5f', color: '#f3f3f3' }]]),
     ];
   }
@@ -171,7 +174,6 @@
 
     return [
       scroll(q('.v-aux__tracks')),
-      scroll(q('.v-aux__logo')),
       // "Make it a mixtape": pressed, then slides down a row to make room
       track(q('.v-aux__make'), T, [
         [1000, { transform: 'translateY(0px) scale(1)' }, 'ease-out'],
@@ -224,7 +226,7 @@
     bumble: { setup: setupBumble, play: playBumble },
     fb: { play: playFb },
     finn: { play: playFinn },
-    aux: { play: playAux },
+    aux: { play: playAux, unit: card => card.querySelector('.v-aux__stage').clientWidth / 502 },  // its 502 stage sits inside the wider sky
   };
 
   /* ---------- Controller ---------- */
@@ -240,7 +242,7 @@
       if (reduce.matches || running.length) return;
       returning.forEach(a => a.cancel());
       returning = [];
-      running = tl.play(card, card.clientWidth / 502);
+      running = tl.play(card, tl.unit ? tl.unit(card) : card.clientWidth / 502);
     };
 
     const rest = () => {

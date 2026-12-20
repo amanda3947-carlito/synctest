@@ -222,11 +222,16 @@ main, .site-header, .site-footer { width: 100%; max-width: calc(var(--max) + 2 *
 .build__logo { --u: 1.328px; position: relative; width: calc(125 * var(--u)); height: calc(52.8 * var(--u)); mix-blend-mode: multiply; }
 /* Sky (993:70597): two copies of the cloud art on a 1019 x 339 stage */
 .v-sky { --u: calc(100cqw / 1019); background: #dbeffe; border: 1px solid #2020201f; }
+/* Old aux stage (502 wide) centred in the 1019 sky, same Figma px; no stacking context so the field and pill rise above the dim */
+.v-aux__stage { left: calc(258.5 * var(--u)); top: 0; width: calc(502 * var(--u)); height: 100%; }
+.v-aux__stage > * { position: absolute; }
 .v-sky__clouds { left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(599.6 * var(--u)); height: calc(485.6 * var(--u)); max-width: none; }
 
 /* Card 2: Facebook (922:64152), a 500 x 339 stage zoomed in on the bottom of an OnlyNY ad.
    The ad sits at (48, -297); motion.js slides the UFI down 145 and uncovers the products behind it. */
 .v-fb { --u: calc(100cqw / 500); background: linear-gradient(178deg, rgb(8 102 255 / .1) 2.37%, #1877f2 127.42%); border: 1px solid #2020201f; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-variation-settings: normal; }
+.v-fb__shot { inset: 0; will-change: transform; }
+.v-fb__shot > * { position: absolute; }
 .v-fb__ad, .v-fb__products, .v-fb__ufi { left: calc(48 * var(--u)); width: calc(402 * var(--u)); background: #fff; }
 .v-fb__ad { top: calc(-297 * var(--u)); height: calc(499 * var(--u)); border-radius: calc(30 * var(--u)) calc(30 * var(--u)) 0 0; box-shadow: 0 4px 16px #0000001a; }
 .v-fb__media { position: absolute; inset: 0 0 auto; height: calc(493 * var(--u)); overflow: hidden; }
@@ -294,6 +299,8 @@ main, .site-header, .site-footer { width: 100%; max-width: calc(var(--max) + 2 *
   .build__logo { order: 2; --u: 1px; }
   .build__text .card__caption { order: 3; }
   .build .card__visual { aspect-ratio: 502 / 339; }
+  .v-sky { --u: calc(100cqw / 502); }
+  .v-aux__stage { left: 0; }
   .card__caption { margin-top: 16px; }
   .lead__points { grid-template-columns: 1fr; gap: 24px; }
   .bento { grid-template-columns: 1fr 1fr; grid-template-rows: none; aspect-ratio: auto; }

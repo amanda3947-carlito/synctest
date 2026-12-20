@@ -102,31 +102,34 @@
         <li class="card">
           <a class="card__link" href="facebook.html" data-case="facebook"><!-- TODO: put behind a password before going live -->
             <div class="card__visual v-fb" aria-hidden="true" data-motion="fb">
-              <div class="v-fb__ad">
-                <div class="v-fb__media">
-                  <img class="v-fb__photo" src="assets/fb-card/fb-card-photo.webp" alt="" loading="lazy">
-                  <div class="v-fb__footer">
-                    <div class="v-fb__text"><span>onlyny.com</span><b>Up to 80% off Fall/Winter collection</b></div>
-                    <span class="v-fb__btn">Shop now</span>
+              <!-- The "camera": ad, products and UFI move as one so the bottom of the unit stays in view -->
+              <div class="v-fb__shot">
+                <div class="v-fb__ad">
+                  <div class="v-fb__media">
+                    <img class="v-fb__photo" src="assets/fb-card/fb-card-photo.webp" alt="" loading="lazy">
+                    <div class="v-fb__footer">
+                      <div class="v-fb__text"><span>onlyny.com</span><b>Up to 80% off Fall/Winter collection</b></div>
+                      <span class="v-fb__btn">Shop now</span>
+                    </div>
                   </div>
                 </div>
-              </div>
-              <div class="v-fb__products">
-                <img style="--x:9;--w:128" src="assets/fb-card/fb-product-1.webp" alt="" loading="lazy">
-                <img style="--x:145;--w:120" src="assets/fb-card/fb-product-2.webp" alt="" loading="lazy">
-                <img style="--x:273;--w:120" src="assets/fb-card/fb-product-3.webp" alt="" loading="lazy">
-              </div>
-              <div class="v-fb__ufi">
-                <div class="v-fb__bling">
-                  <span class="v-fb__reacts"><img src="assets/fb-card/fb-react-love.webp" alt=""><img src="assets/fb-card/fb-react-wow.webp" alt=""><img src="assets/fb-card/fb-react-like.webp" alt=""></span>
-                  <span class="v-fb__names">Eric Liang and 120 others</span>
-                  <span>23 Comments</span>
+                <div class="v-fb__products">
+                  <img style="--x:9;--w:128" src="assets/fb-card/fb-product-1.webp" alt="" loading="lazy">
+                  <img style="--x:145;--w:120" src="assets/fb-card/fb-product-2.webp" alt="" loading="lazy">
+                  <img style="--x:273;--w:120" src="assets/fb-card/fb-product-3.webp" alt="" loading="lazy">
                 </div>
-                <span class="v-fb__sep"></span>
-                <div class="v-fb__actions">
-                  <span><img src="assets/fb-card/fb-i-like.png" alt="">Like</span>
-                  <span><img src="assets/fb-card/fb-i-comment.png" alt="">Comment</span>
-                  <span><img src="assets/fb-card/fb-i-share.png" alt="">Share</span>
+                <div class="v-fb__ufi">
+                  <div class="v-fb__bling">
+                    <span class="v-fb__reacts"><img src="assets/fb-card/fb-react-love.webp" alt=""><img src="assets/fb-card/fb-react-wow.webp" alt=""><img src="assets/fb-card/fb-react-like.webp" alt=""></span>
+                    <span class="v-fb__names">Eric Liang and 120 others</span>
+                    <span>23 Comments</span>
+                  </div>
+                  <span class="v-fb__sep"></span>
+                  <div class="v-fb__actions">
+                    <span><img src="assets/fb-card/fb-i-like.png" alt="">Like</span>
+                    <span><img src="assets/fb-card/fb-i-comment.png" alt="">Comment</span>
+                    <span><img src="assets/fb-card/fb-i-share.png" alt="">Share</span>
+                  </div>
                 </div>
               </div>
               <img class="v-fb__logo" src="assets/fb-card/fb-logo.webp" alt="">
@@ -174,9 +177,27 @@
             <p>Designing and building an iOS app that connects people through music and asks them to &ldquo;build together.&rdquo;</p>
           </div>
         </div>
-        <div class="card__visual v-sky" aria-hidden="true">
+        <div class="card__visual v-sky" aria-hidden="true" data-motion="aux">
           <img class="v-sky__clouds" style="--x:-63.8;--y:-41.8" src="assets/aux-clouds.svg" alt="">
           <img class="v-sky__clouds" style="--x:473.2;--y:-12.8" src="assets/aux-clouds.svg" alt="">
+          <span class="v-aux__dim"></span>
+          <!-- The tracklist and "Make it a mixtape" flow from the old aux card, on its 502 x 339 stage, centred in the sky -->
+          <div class="v-aux__stage">
+            <ul class="v-aux__tracks">
+              <li><img class="v-aux__art" src="assets/aux-track-1.webp" alt=""><span class="v-aux__text"><span>Summer Walker</span><b>Body</b></span><span class="v-aux__btn"><img src="assets/icon-play.svg" width="16" height="16" alt=""></span></li>
+              <li><img class="v-aux__art" src="assets/aux-track-2.webp" alt=""><span class="v-aux__text"><span>Isiaah Falls</span><b>Butterflies</b></span><span class="v-aux__btn"><img src="assets/icon-play.svg" width="16" height="16" alt=""></span></li>
+              <li><img class="v-aux__art" src="assets/aux-track-3.webp" alt=""><span class="v-aux__text"><span>Sinead Harnett</span><b>If you just let me</b></span><span class="v-aux__btn"><img src="assets/icon-play.svg" width="16" height="16" alt=""></span></li>
+              <li class="v-aux__make"><span class="v-aux__art v-aux__art--empty"></span><span class="v-aux__text"><b>Make it a mixtape</b></span><span class="v-aux__btn v-aux__btn--plain"><img src="assets/icon-plus-circle.svg" width="24" height="24" alt=""></span></li>
+            </ul>
+            <!-- From the aux app's "Make it a mixtape" search (sync/): the list dims and the field zooms up out of the row to fill the card -->
+            <span class="v-aux__slot"></span>
+            <div class="v-aux__field">
+              <img src="assets/aux-search.svg" width="20" height="20" alt="">
+              <span class="v-aux__query"><span class="v-aux__placeholder">Search for a track to make it a mixtape</span><span class="v-aux__typed"><i>S</i><i>u</i><i>m</i><i>m</i><i>e</i><i>r</i><i>&nbsp;</i><i>W</i><i>a</i><i>l</i><i>k</i><i>e</i><i>r</i></span><span class="v-aux__caret"></span></span>
+            </div>
+            <!-- The picked track: shows under the field, then drops into the list -->
+            <div class="v-aux__pill"><span class="v-aux__badge">Your add</span><img class="v-aux__art" src="assets/aux-track-1.webp" alt=""><span class="v-aux__text"><span>Summer Walker ft. Bryson Tiller</span><b>Playing Games</b></span><span class="v-aux__btn"><img src="assets/icon-play.svg" width="16" height="16" alt=""></span></div>
+          </div>
         </div>
       </a>
     </section>

@@ -156,15 +156,6 @@
 .evo__layer--after { background: #fdfcfa; clip-path: inset(0 0 0 var(--cut, 50%)); }
 .evo__track { position: absolute; inset: 0 0 auto; will-change: transform; }
 .evo__track img { display: block; width: 100%; height: auto; }
-.evo__tag {
-  position: absolute; top: calc(var(--y) * var(--k, 1) * 1px); right: 12px;
-  padding: 4px 10px; border-radius: 999px; background: var(--ink); color: #fff;
-  font-size: 12px; font-weight: 700; line-height: 1.3; white-space: nowrap; transform: translateY(-50%);
-}
-.evo__layer--before .evo__tag { right: auto; left: 12px; }
-.evo__tag--cut { background: #d8381e; }
-.evo__tag--move { background: #fff; color: var(--ink); box-shadow: 0 0 0 1px #0000001f; }
-.evo__tag--new { background: #ffd93a; color: var(--ink); }
 .evo__chrome {
   position: absolute; left: calc(var(--x) * var(--k, 1) * 1px); top: 0;
   width: calc(var(--cw) * var(--k, 1) * 1px); height: calc(var(--ch) * var(--k, 1) * 1px);

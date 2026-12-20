@@ -12,10 +12,10 @@ document.querySelectorAll('[data-evo]').forEach((root) => {
     [1270, 1745, 1091, 1091],// photo (moved up)
     [1745, 1897, 1091, 1346],// interests
     [1897, 2312, 1346, 1552],// photo prompt
-    [2312, 3837, 1552, 1552],// photo, looking for, photo, looking for, location
-    [3837, 3837, 1552, 1731],// voice prompt (new)
-    [3837, 3983, 1731, 2182],// Spotify
-    [3983, 4387, 2182, 2326],// buttons / end
+    [2312, 3711, 1552, 1552],// photo, looking for, photo, looking for
+    [3711, 3711, 1552, 1731],// voice prompt (new)
+    [3711, 3857, 1731, 2182],// Spotify
+    [3857, 4261, 2182, 2326],// buttons / end
   ];
   let t0 = 0;
   const segs = SECTIONS.map(([b0, b1, a0, a1]) => {

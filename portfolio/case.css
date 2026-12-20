@@ -226,3 +226,15 @@
 @media (prefers-reduced-motion: reduce) { .ticker__toggle { display: none; } }
 .page-band { overflow-x: clip; }
 .case__wide--after-ticker { margin-top: 0; }
+
+/* Chase: flat phone screens get the device corners and a soft lift (Figma: radius 30 on 328, 0 4 16 #0000001a) */
+.case__shot--phone img { max-width: 330px; border-radius: clamp(20px, 2.6vw, 30px); box-shadow: 0 4px 16px #0000001a; }
+.case__phones { grid-column: 1 / -1; }
+.case__phones-row { display: flex; justify-content: center; gap: clamp(16px, 3vw, 56px); }
+.case__phones-row img { width: calc((100% - 2 * clamp(16px, 3vw, 56px)) / 3); max-width: 280px; height: auto; border-radius: clamp(14px, 2.2vw, 26px); box-shadow: 0 4px 16px #0000001a; }
+.case__phones figcaption { text-align: center; font-size: 15px; color: var(--ink-2); }
+.case__shots .case__fig:has(.case__shot--phone) figcaption { max-width: 330px; }
+@media (max-width: 900px) {
+  .case__shot--phone img { max-width: 260px; }
+  .case__shots .case__fig:has(.case__shot--phone) figcaption { max-width: 260px; }
+}

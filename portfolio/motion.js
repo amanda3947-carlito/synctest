@@ -121,20 +121,22 @@
   }
 
   /* ---------- Facebook: the ad expands ---------- */
-  /* Figma prototype 996:71933 to 996:72023: after 1s, 350ms linear. The UFI slides
-     down 145 and uncovers the product row behind it, in step; Shop now turns gold.
-     The camera follows: the shot rises 100 and pulls back to .94 (about the card's
-     centre) so the gold button and the bottom of the unit both stay in frame. */
-  const FB_DELAY = 1000, FB_MS = 350;
+  /* After Figma prototype 996:71933 to 996:72023, slowed to sit with the other cards.
+     Beats (ms): 700 start, 700-1700 the UFI slides down 145 and uncovers the product
+     row behind it, in step; 700-1200 Shop now turns gold; 700-1900 the camera follows,
+     rising 100 and pulling back to .94 (about the card's centre) so the gold button and
+     the bottom of the unit both stay in frame. */
+  const FB_START = 700, FB_EXPAND = 1000, FB_BUTTON = 500, FB_CAMERA = 1200;
   function playFb(card) {
     const u = card.clientWidth / 500;   // this stage is 500 wide in Figma
-    const T = FB_DELAY + FB_MS;
+    const T = FB_START + FB_CAMERA;
     const q = s => card.querySelector(s);
+    const done = FB_START + FB_EXPAND;
     return [
-      track(q('.v-fb__ufi'), T, [[FB_DELAY, { transform: 'translateY(0px)' }], [T, { transform: `translateY(${145 * u}px)` }]]),
-      track(q('.v-fb__products'), T, [[FB_DELAY, { clipPath: 'inset(0px 0px 100% 0px)' }], [T, { clipPath: 'inset(0px 0px 0% 0px)' }]]),
-      track(q('.v-fb__shot'), T, [[FB_DELAY, { transform: 'translateY(0px) scale(1)' }, EASE_SCROLL], [T, { transform: `translateY(${-100 * u}px) scale(.94)` }]]),
-      track(q('.v-fb__btn'), T, [[FB_DELAY, { backgroundColor: '#ffffff', color: '#050505' }], [T, { backgroundColor: '#b39f5f', color: '#f3f3f3' }]]),
+      track(q('.v-fb__ufi'), T, [[FB_START, { transform: 'translateY(0px)' }, EASE_SCROLL], [done, { transform: `translateY(${145 * u}px)` }]]),
+      track(q('.v-fb__products'), T, [[FB_START, { clipPath: 'inset(0px 0px 100% 0px)' }, EASE_SCROLL], [done, { clipPath: 'inset(0px 0px 0% 0px)' }]]),
+      track(q('.v-fb__shot'), T, [[FB_START, { transform: 'translateY(0px) scale(1)' }, EASE_SCROLL], [T, { transform: `translateY(${-100 * u}px) scale(.94)` }]]),
+      track(q('.v-fb__btn'), T, [[FB_START, { backgroundColor: '#ffffff', color: '#050505' }, 'ease-in-out'], [FB_START + FB_BUTTON, { backgroundColor: '#b39f5f', color: '#f3f3f3' }]]),
     ];
   }
 

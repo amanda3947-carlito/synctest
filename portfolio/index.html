@@ -20,11 +20,10 @@
     <a class="site-header__mark" href="#top" aria-label="Amanda Smith, home">
       <svg width="33" height="33" viewBox="0 0 33 33" aria-hidden="true"><path transform="rotate(180 16.5 16.5)" fill="#333" d="M21.55 0.00h1.91v1.91h-1.91zM21.55 1.91h1.91v1.91h-1.91zM23.45 1.91h1.91v1.91h-1.91zM23.45 3.82h1.91v1.91h-1.91zM23.45 5.73h1.91v1.91h-1.91zM15.82 5.73h1.91v1.91h-1.91zM23.45 7.64h1.91v1.91h-1.91zM13.91 7.64h1.91v1.91h-1.91zM23.45 9.55h1.91v1.91h-1.91zM12.00 9.55h1.91v1.91h-1.91zM23.45 11.45h1.91v1.91h-1.91zM12.00 11.45h1.91v1.91h-1.91zM17.73 3.82h1.91v1.91h-1.91zM25.36 3.82h1.91v1.91h-1.91zM25.36 5.73h1.91v1.91h-1.91zM17.73 5.73h1.91v1.91h-1.91zM25.36 7.64h1.91v1.91h-1.91zM15.82 7.64h1.91v1.91h-1.91zM25.36 9.55h1.91v1.91h-1.91zM13.91 9.55h1.91v1.91h-1.91zM25.36 11.45h1.91v1.91h-1.91zM13.91 11.45h1.91v1.91h-1.91zM25.36 13.36h1.91v1.91h-1.91zM13.91 13.36h1.91v1.91h-1.91zM27.27 5.73h1.91v1.91h-1.91zM19.64 5.73h1.91v1.91h-1.91zM27.27 7.64h1.91v1.91h-1.91zM17.73 7.64h1.91v1.91h-1.91zM27.27 9.55h1.91v1.91h-1.91zM15.82 9.55h1.91v1.91h-1.91zM27.27 11.45h1.91v1.91h-1.91zM15.82 11.45h1.91v1.91h-1.91zM27.27 13.36h1.91v1.91h-1.91zM15.82 13.36h1.91v1.91h-1.91zM29.18 7.64h1.91v1.91h-1.91zM19.64 7.64h1.91v1.91h-1.91zM29.18 9.55h1.91v1.91h-1.91zM17.73 9.55h1.91v1.91h-1.91zM29.18 11.45h1.91v1.91h-1.91zM17.73 11.45h1.91v1.91h-1.91zM29.18 13.36h1.91v1.91h-1.91zM17.73 13.36h1.91v1.91h-1.91zM31.09 9.55h1.91v1.91h-1.91zM19.64 9.55h1.91v1.91h-1.91zM31.09 11.45h1.91v1.91h-1.91zM19.64 11.45h1.91v1.91h-1.91zM19.64 3.82h1.91v1.91h-1.91zM19.64 1.91h1.91v1.91h-1.91zM21.55 3.82h1.91v1.91h-1.91zM21.55 5.73h1.91v1.91h-1.91zM21.55 7.64h1.91v1.91h-1.91zM21.55 9.55h1.91v1.91h-1.91zM21.55 11.45h1.91v1.91h-1.91zM21.55 13.36h1.91v1.91h-1.91zM21.55 15.27h1.91v1.91h-1.91zM21.55 17.18h1.91v1.91h-1.91zM23.45 17.18h1.91v1.91h-1.91zM23.45 19.09h1.91v1.91h-1.91zM17.73 19.09h1.91v1.91h-1.91zM25.36 19.09h1.91v1.91h-1.91zM19.64 19.09h1.91v1.91h-1.91zM19.64 17.18h1.91v1.91h-1.91zM21.55 19.09h1.91v1.91h-1.91z"/></svg>
     </a>
-    <p class="site-header__name">Amanda Smith</p>
+    <a class="site-header__name" href="index.html">Amanda Smith</a>
     <nav class="site-header__nav" aria-label="Main">
       <a href="#work">Work</a>
       <a href="#leadership">Leadership</a>
-      <a href="#about">About</a>
       <a href="#contact">Contact</a>
     </nav>
   </header>
@@ -165,7 +164,8 @@
 
     <!-- aux (Figma 922:63960): logo and caption in the first column, sky across the other two (993:70597) -->
     <section class="build" id="ai" aria-label="AI app development">
-      <a class="card__link build__link" href="#" data-case="aux"><!-- TODO: password-protected case study URL -->
+      <!-- Not a link yet: the aux case study is coming soon. The hover motion still plays. -->
+      <div class="card__link build__link" data-case="aux">
         <div class="build__text">
           <!-- Figma 993:70605: the aux wordmark, cut from the same sprite as before -->
           <div class="build__logo" aria-hidden="true">
@@ -176,6 +176,7 @@
           <div class="card__caption">
             <h3>AI app development</h3>
             <p>Designing and building an iOS app that connects people through music and asks them to &ldquo;build together.&rdquo;</p>
+            <p class="card__tag">Coming soon</p>
           </div>
         </div>
         <div class="card__visual v-sky" aria-hidden="true" data-motion="aux">
@@ -200,7 +201,7 @@
             <div class="v-aux__pill"><span class="v-aux__badge">Your add</span><img class="v-aux__art" src="assets/aux-track-1.webp" alt=""><span class="v-aux__text"><span>Summer Walker ft. Bryson Tiller</span><b>Playing Games</b></span><span class="v-aux__btn"><img src="assets/icon-play.svg" width="16" height="16" alt=""></span></div>
           </div>
         </div>
-      </a>
+      </div>
     </section>
 
     <!-- Figma 912:63917 leadership. Body below the heading is from the brief; the frame is empty here -->
@@ -220,8 +221,8 @@
   <footer class="site-footer" id="contact">
     <h2 class="site-footer__title">Contact</h2>
     <ul class="site-footer__links">
-      <li><a href="mailto:[email]">[email]</a></li>
-      <li><a href="#">LinkedIn</a><!-- TODO: LinkedIn URL --></li>
+      <li><a href="mailto:amanda3947@gmail.com">Email</a></li>
+      <li><a href="https://www.linkedin.com/in/amanda-smith-87273223/" target="_blank" rel="noopener">LinkedIn</a></li>
     </ul>
   </footer>
   <script src="motion.js" defer></script>

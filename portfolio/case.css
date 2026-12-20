@@ -83,8 +83,12 @@
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* Yellow band of screens runs under the header, edge to edge */
-.page-band .site-header { background: transparent; transition: background-color .2s ease; }
-.page-band .site-header.is-solid { background: var(--bg); }
+/* At the very top: clear, so the band colour runs seamlessly under the header.
+   Scrolling over the hero: a light frost so the nav stays readable over dark screens.
+   Past the hero: the same frosted warm white as the homepage. */
+.page-band .site-header { background: rgb(255 253 251 / 0); transition: background-color .25s ease; }
+.page-band .site-header.is-scrolled { background: rgb(255 253 251 / .5); }
+.page-band .site-header.is-solid { background: rgb(255 253 251 / .72); }
 .case-hero { margin-top: calc(-1 * var(--hh, 120px)); padding-top: var(--hh, 120px); background: var(--band, #ffd93a); overflow: hidden; border-radius: 0 0 clamp(12px, 1.4vw, 24px) clamp(12px, 1.4vw, 24px); }
 .case-hero img { width: 100%; max-width: 1728px; height: auto; margin-inline: auto; }
 

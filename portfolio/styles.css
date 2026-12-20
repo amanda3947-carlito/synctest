@@ -50,11 +50,14 @@ main, .site-header, .site-footer { width: 100%; max-width: calc(var(--max) + 2 *
   position: sticky; top: 0; z-index: 5;
   display: grid; grid-template-columns: 1fr auto 1fr; align-items: end;
   padding-top: clamp(20px, 3.24vw, 56px); padding-bottom: clamp(16px, 2.78vw, 48px);
-  background: var(--bg);
+  /* Frosted rather than solid: a light warm-white tint with the page blurred behind it */
+  background: rgb(255 253 251 / .72);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4);
 }
 .site-header__mark { justify-self: start; display: block; padding-left: 10px; }
 .site-header__mark svg { display: block; }
 .site-header__name { font-family: var(--f-auge); font-weight: 800; font-size: 20px; line-height: 1.2; color: var(--ink-2); text-align: center; }
+.site-header__name:hover { text-decoration: underline; text-underline-offset: 4px; }
 .site-header__nav { justify-self: end; display: flex; gap: 16px; font-family: var(--f-inter); font-weight: 500; font-size: 16px; line-height: 1.2; color: var(--ink-2); }
 .site-header__nav a { padding: 0 8px; }
 .site-header__nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
@@ -95,6 +98,7 @@ main, .site-header, .site-footer { width: 100%; max-width: calc(var(--max) + 2 *
 .card__caption { margin-top: 25px; font-size: 16px; line-height: 1.2; color: var(--ink-2); }
 .card__caption h3 { font-size: 16px; font-weight: 700; line-height: 1.2; }
 .card__meta { margin-top: 8px; color: var(--muted); }
+.card__tag { display: inline-flex; align-items: center; margin-top: 12px; padding: 5px 12px; border-radius: 999px; background: #efebe6; font-size: 13px; font-weight: 500; line-height: 1.2; color: var(--ink-2); }
 .card__lock { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 13px; color: var(--muted); }
 
 /* Card art: every card is a 502 x 339 Figma stage. --u is one Figma px at the
@@ -210,7 +214,7 @@ main, .site-header, .site-footer { width: 100%; max-width: calc(var(--max) + 2 *
 
 /* aux row (922:63960): logo and caption sit at the bottom of the first column, sky across the other two */
 .build { margin-top: clamp(72px, 8.28vw, 143px); }
-.build__link { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+.build__link { cursor: default; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
 .build__text { display: flex; flex-direction: column; justify-content: flex-end; gap: clamp(20px, 1.8vw, 31px); }
 .build__text .card__caption { margin-top: 0; max-width: 507px; }
 .build .card__visual { grid-column: 2 / -1; aspect-ratio: 1019 / 339; }

@@ -236,7 +236,7 @@
     const tl = TIMELINES[card.dataset.motion];
     if (!tl) return;
     tl.setup?.(card);
-    const link = card.closest('a');
+    const link = card.closest('.card__link');  // an <a>, or the aux row's <div> while it's coming soon
     let running = [];
     let returning = [];
 

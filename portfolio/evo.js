@@ -5,17 +5,16 @@
 document.querySelectorAll('[data-evo]').forEach((root) => {
   const SECTIONS = [
     [0, 75, 0, 78],          // top bar
-    [75, 579, 78, 614],      // photo, name moved under it
+    [75, 579, 78, 614],      // photo -> gallery, name moved under it
     [579, 764, 614, 758],    // voice bio -> opening move
     [764, 1090, 758, 1091],  // essentials
-    [1090, 1270, 1091, 1091],// basics (cut)
-    [1270, 1745, 1091, 1091],// photo (moved up)
-    [1745, 1897, 1091, 1346],// interests
-    [1897, 2312, 1346, 1552],// photo prompt
-    [2312, 3711, 1552, 1552],// photo, looking for, photo, looking for
-    [3711, 3711, 1552, 1731],// voice prompt (new)
-    [3711, 3857, 1731, 2182],// Spotify
-    [3857, 4261, 2182, 2326],// buttons / end
+    [1090, 1270, 1091, 1270],// basics -> dealbreakers voice prompt
+    [1270, 1745, 1270, 1270],// photo (moved up to the gallery)
+    [1745, 1897, 1270, 1540],// interests
+    [1897, 2312, 1540, 1746],// photo prompt
+    [2312, 3711, 1746, 1746],// photo, looking for, photo, looking for
+    [3711, 3857, 1746, 2191],// Spotify
+    [3857, 4261, 2191, 2326],// buttons / end
   ];
   let t0 = 0;
   const segs = SECTIONS.map(([b0, b1, a0, a1]) => {

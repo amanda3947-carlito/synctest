@@ -97,6 +97,18 @@
 
 /* Screens sit on the page, no box */
 .case__shot { display: flex; justify-content: center; }
+/* Shots: images centre vertically in a shared row, captions start on one line */
+@supports (grid-template-rows: subgrid) {
+  .case__shots > li { display: grid; grid-row: span 2; grid-template-rows: subgrid; }
+  .case__shots > li > .case__fig { display: grid; grid-row: span 2; grid-template-rows: subgrid; margin: 0; }
+  .case__shots .case__shot { align-items: center; }
+  .case__shots .case__shot--stack { justify-content: center; }
+  .case__shots { row-gap: 0; }
+  @media (max-width: 900px) {
+    .case__shots { row-gap: 40px; }
+    .case__shots > li, .case__shots > li > .case__fig { display: block; }
+  }
+}
 .case__shot img { width: 100%; max-width: 402px; height: auto; }
 .case__shot--stack { flex-direction: column; align-items: center; gap: 12px; }
 .case__shots .case__fig figcaption { max-width: 402px; margin-inline: auto; font-size: 15px; color: var(--ink-2); }

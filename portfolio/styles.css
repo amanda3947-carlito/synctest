@@ -256,9 +256,10 @@ main, .site-header, .site-footer { width: 100%; max-width: calc(var(--max) + 2 *
 /* ---------- How I lead (912:63917) ---------- */
 .lead { margin-top: clamp(96px, 12vw, 208px); }
 .lead__intro { max-width: 629px; margin-top: 23px; font-size: clamp(18px, 1.39vw, 24px); line-height: 1.2; color: var(--ink-2); }
-.lead__points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); margin-top: clamp(40px, 4.17vw, 72px); font-size: 16px; line-height: 1.2; }
+.lead__points { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); margin-top: clamp(40px, 4.17vw, 72px); font-size: 16px; line-height: 1.2; }
 .lead__points h3 { font-size: 16px; font-weight: 700; line-height: 1.2; color: var(--ink-2); }
-.lead__points p { margin-top: 4px; color: var(--muted); }
+.lead__points p { margin-top: 8px; line-height: 1.4; color: var(--ink-2); }
+@media (max-width: 1200px) and (min-width: 901px) { .lead__points { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; } }
 
 /* ---------- Footer ---------- */
 .site-footer {

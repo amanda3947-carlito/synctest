@@ -48,7 +48,6 @@ gate = f'''
     <form class="lock__form">
       <p class="case__name">{title}</p>
       <h1 class="case__title">This one&rsquo;s password protected</h1>
-      <p class="lock__lede">Pop in the password from my note to take a look.</p>
       <div class="lock__row">
         <label class="visually-hidden" for="lock-pw">Password</label>
         <input id="lock-pw" class="lock__input" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" placeholder="Password" required>

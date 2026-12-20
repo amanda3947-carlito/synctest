@@ -109,10 +109,47 @@
       </ul>
       <div class="case__body case__body--sub">
         <h3 class="case__lede">Visual Design Evolution</h3>
-        <ul class="case__compare">
-          <li><figure class="case__fig"><div class="case__shot"><img src="assets/bumble/bb-before.webp" width="414" height="864" loading="lazy" alt="Before: the People screen, a profile card with a bio voice note and a star button."></div><figcaption>Before</figcaption></figure></li>
-          <li><figure class="case__fig"><div class="case__shot"><img src="assets/bumble/bb-after.webp" width="426" height="861" loading="lazy" alt="After: a full-height profile photo with name, opening move and a simpler floating action bar."></div><figcaption>After</figcaption></figure></li>
-        </ul>
+        <figure class="evo" data-evo>
+          <p class="evo__hint">Drag the handle to compare. Scroll inside the phone to see the whole profile.</p>
+          <div class="evo__labels" aria-hidden="true"><span>Before</span><span>After</span></div>
+          <div class="evo__phone" tabindex="0" aria-label="Old and new profile, one over the other. Scroll to move through the profile.">
+            <div class="evo__screen">
+              <!-- Tags: --y is the card's top edge in Figma px (frame 993:70839 / 993:70663). Edit text freely. -->
+              <div class="evo__layer evo__layer--before" data-w="390" data-h="4387">
+                <div class="evo__track">
+                  <img src="assets/bumble/bb-profile-before.webp" width="390" height="4387" alt="Old profile, top to bottom: photo with name, voice bio, essentials, basics, photo, interests, photo prompt, photo, looking for, photo, looking for, location, Spotify artists, skip, SuperSwipe and like buttons, block and report.">
+                  <span class="evo__tag evo__tag--cut" style="--y:1090">Cut</span>
+                  <span class="evo__tag evo__tag--move" style="--y:1270">Moved up to photos</span>
+                  <span class="evo__tag evo__tag--move" style="--y:2312">Moved up to photos</span>
+                  <span class="evo__tag evo__tag--cut" style="--y:2787">Cut</span>
+                  <span class="evo__tag evo__tag--move" style="--y:3012">Moved up to photos</span>
+                  <span class="evo__tag evo__tag--cut" style="--y:3487">Cut</span>
+                  <span class="evo__tag evo__tag--cut" style="--y:3712">Cut</span>
+                  <span class="evo__tag evo__tag--cut" style="--y:3995">Cut</span>
+                </div>
+                <span class="evo__chrome" style="--x:0;--y:0;--cw:390;--ch:75"></span>
+                <span class="evo__chrome evo__chrome--round" style="--x:306;--y:4214;--cw:64;--ch:64;--b:109"></span>
+                <span class="evo__chrome evo__chrome--round" style="--x:30;--y:4302;--cw:332;--ch:62;--b:23"></span>
+              </div>
+              <div class="evo__layer evo__layer--after" data-w="402" data-h="2326">
+                <div class="evo__track">
+                  <img src="assets/bumble/bb-profile-after.webp" width="402" height="2326" alt="New profile, top to bottom: swipeable photos, name, opening move, essentials, interests, a photo prompt, a voice prompt and Spotify artists, with a floating nav bar.">
+                  <span class="evo__tag" style="--y:104">Photos in one carousel</span>
+                  <span class="evo__tag" style="--y:630">Redone</span>
+                  <span class="evo__tag" style="--y:1107">Redone</span>
+                  <span class="evo__tag" style="--y:1362">Redone</span>
+                  <span class="evo__tag evo__tag--new" style="--y:1568">New</span>
+                  <span class="evo__tag" style="--y:1747">Redone</span>
+                </div>
+                <span class="evo__chrome" style="--x:0;--y:0;--cw:402;--ch:78"></span>
+                <span class="evo__chrome evo__chrome--round" style="--x:97;--y:2238;--cw:216;--ch:62;--b:26"></span>
+              </div>
+              <div class="evo__handle" role="slider" tabindex="0" aria-label="Reveal the new design" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span></span></div>
+            </div>
+            <div class="evo__spacer"></div>
+          </div>
+          <figcaption>The new profile is about half the scroll.</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -144,6 +181,7 @@
       <li><a href="#">LinkedIn</a><!-- TODO: LinkedIn URL --></li>
     </ul>
   </footer>
+  <script src="evo.js" defer></script>
   <script>
     {
       const header = document.querySelector('.site-header'), hero = document.querySelector('.case-hero');

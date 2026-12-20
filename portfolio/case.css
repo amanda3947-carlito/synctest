@@ -85,7 +85,7 @@
 /* Yellow band of screens runs under the header, edge to edge */
 .page-band .site-header { background: transparent; transition: background-color .2s ease; }
 .page-band .site-header.is-solid { background: var(--bg); }
-.case-hero { margin-top: calc(-1 * var(--hh, 120px)); padding-top: var(--hh, 120px); background: var(--band, #ffd93a); overflow: hidden; }
+.case-hero { margin-top: calc(-1 * var(--hh, 120px)); padding-top: var(--hh, 120px); background: var(--band, #ffd93a); overflow: hidden; border-radius: 0 0 clamp(12px, 1.4vw, 24px) clamp(12px, 1.4vw, 24px); }
 .case-hero img { width: 100%; max-width: 1728px; height: auto; margin-inline: auto; }
 
 .case__facts--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 750px; }
@@ -159,7 +159,7 @@
 
 /* Before/after profile: drag to reveal, scroll to compare */
 .evo { margin: 12px 0 0; display: flex; flex-direction: column; align-items: center; }
-.evo__hint { margin: 0 0 20px; font-size: 15px; color: var(--muted); text-align: center; }
+.evo__hint { align-self: flex-start; margin: 0 0 24px; font-size: 15px; color: var(--muted); text-align: left; }
 .evo__labels { width: min(360px, 100%); display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
 .evo__phone {
   --vh: 740px;

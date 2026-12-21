@@ -1,0 +1,11 @@
+{
+  "name": "elevenlabs",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Server-side ElevenLabs client. Never import this from the web app, the portfolio or the iOS shell: the key must stay off devices and browsers.",
+  "type": "module",
+  "main": "client.js",
+  "dependencies": {
+    "@elevenlabs/elevenlabs-js": "^2.85.0"
+  }
+}
